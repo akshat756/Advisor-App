@@ -2149,6 +2149,42 @@ button,[data-act]{-webkit-touch-callout:none}
 #homeLearn h2{flex:1 0 100%;white-space:nowrap}
 #homeLearn .hlseg{flex:0 0 auto;margin-left:0}
 
+/* ===== 28 Dec: phone layout pass ===== */
+@media (max-width:520px),(hover:none) and (pointer:coarse){
+  /* one-line journey headings: slimmer Emergency and Help */
+  .topbar{padding:10px 14px;gap:10px}
+  .topbar:has(.emgwrap) .tt{flex:1 1 auto;min-width:0}
+  .topbar:has(.emgwrap) .emgwrap{flex:0 0 auto}
+  .topbar:has(.emgwrap) .title{font-size:16px;line-height:1.2;text-wrap:balance}
+  .topbar .emgtop{height:34px;gap:5px;padding:0 9px 0 3px;font-size:12px;border-radius:11px}
+  .topbar .emgtop .emgic{width:26px;height:26px}
+  .topbar .helptop{height:34px;padding:0 11px;font-size:12px}
+  /* both floating buttons sit on one line just above the bottom bar, and every page can scroll clear of them */
+  #app .supfab,#app .supfab.hi{bottom:calc(90px + env(safe-area-inset-bottom))}
+  #app .supfab.og{bottom:calc(152px + env(safe-area-inset-bottom))}
+  #app:not(.ob) .content{padding-bottom:76px}
+  .lxh{padding:13px 10px;gap:8px}
+  .pfhead .grow{min-width:0}
+}
+@media (max-width:380px){
+  .lxh{padding:12px 8px;gap:6px}.lxi{flex-basis:28px;width:28px;height:28px}.lxi svg{width:16px;height:16px}
+  .lxg{flex-basis:26px;width:26px;height:26px}.lxn{font-size:13.5px}
+  .topbar{padding:10px 12px;gap:8px}.topbar .iconbtn{width:36px;height:36px}
+  .topbar:has(.emgwrap) .title{font-size:15px}
+  .custrow{gap:9px!important;padding:7px 8px 7px 12px!important}.custrow b{font-size:14px}.callcust{padding:0 11px;font-size:13px}
+  .stat.big{padding:14px}.stat.big .k{font-size:12.5px}
+  .pfhead{gap:10px}.pfhead .ministars span:nth-child(n+2){display:none}
+}
+@media (max-width:345px){
+  .topbar .emgtop{width:34px;padding:0;justify-content:center}.topbar .emgtop>span:last-child{display:none}
+  .lxi{display:none}
+  .upx-cd{font-size:38px}
+  .nobody{white-space:normal}
+  .ongfloat .ongl{font-size:11.5px}
+}
+/* tablets and phones held sideways: keep the phone column, centred */
+@media (min-width:521px) and (hover:none) and (pointer:coarse){.stage{width:100%!important;max-width:480px!important;margin:0 auto!important}}
+
 </style>
 
 </head>
@@ -2171,7 +2207,7 @@ const REAL_NOW = Date.now.bind(Date);
 let CLOCK_OFF = 0;
 Date.now = () => REAL_NOW() + CLOCK_OFF;
 const DEMO_START = [7, 30];
-const KEY = 'lali_partner_mobile_v30';   /* new key: progress saved by older versions is not loaded, so old data can't break new screens */
+const KEY = 'lali_partner_mobile_v32';   /* new key: progress saved by older versions is not loaded, so old data can't break new screens */
 const OB_KEY = 'wingit_onboard_v1';
 /* Board mode: the screen board opens this file in an iframe whose name is {board:1, steps:[…]}. Nothing is saved or restored, the phone chrome is hidden, and the steps put the app on one exact screen. */
 const BCFG = (() => { try { const c = JSON.parse(window.name); return c && c.board ? c : null; } catch (e) { return null; } })();
@@ -3499,7 +3535,7 @@ function payoutsView() {
   <main class="content"></main>`;
 }
 function ordersView() {
-  const per = S.operiod || (oDays().find(x => x[2]) || ['d0'])[0];   /* opens on the latest day that has orders */
+  const per = S.operiod || (oDays().find(x => x[2] && doneList().some(t => !isCancelled(t) && inPeriod(t, x[0]))) || ['d0'])[0];   /* opens on the latest day that has orders */
   const list = doneList().filter(t => inPeriod(t, per)), visits = list.filter(t => !isCancelled(t));
   const bought = visits.filter(t => t.p.outcome === 'A');
   const collected = bought.reduce((a, t) => a + totals(t).total, 0);
