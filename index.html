@@ -2127,9 +2127,9 @@ button,[data-act]{-webkit-touch-callout:none}
 .idkv b{font-weight:600}
 .idfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.22);font-size:11px;opacity:.92}
 .idok{display:inline-flex;align-items:center;gap:4px;font-weight:600}
-.overlay.idov{align-items:center;justify-content:center;background:rgba(10,10,12,.78)}
+.overlay.idov{align-items:center;justify-content:center;background:rgba(10,10,12,.9)}
 .idwrap{width:calc(100% - 32px);display:flex;flex-direction:column;gap:14px;animation:up .2s ease}
-.idc.big{padding:20px 20px 16px}
+.idc.big{padding:20px}
 .idc.big .idph{width:92px;height:112px}
 .idc.big .idname{font-size:20px}
 .idc.big .idkv{font-size:13px}
@@ -2247,6 +2247,7 @@ const IC = {
   qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM14 20h.01M17 20h4v-3"/>',
   cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
   card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  idcard: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="10.8" r="2"/><path d="M5.5 15.8c.5-1.5 1.6-2.2 3-2.2s2.5.7 3 2.2M14.5 10h4M14.5 14h4"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   logout: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -3671,7 +3672,7 @@ function helpView() {
     <button class="card helpcall" data-act="helpPageCall"><span class="obri">${ic('headset')}</span><span class="grow"><b>Call La&amp;Li support</b><span class="xs muted">Talk to the La&amp;Li team</span></span>${ic('phone', 's')}</button>
   </main>`;
 }
-/* Digital ID card: the sign-up selfie, name, advisor ID and base dark store. Shown on Profile; tap to show it full size to the customer */
+/* Digital ID card: the sign-up selfie, name, advisor ID and base dark store. Opens from the Digital ID row on Profile, to show the customer */
 function idValidTill() { const j = new Date('1 ' + PARTNER.since); if (isNaN(j)) return '—'; j.setFullYear(j.getFullYear() + 1); return j.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }); }
 function idCard(big) {
   return `<div class="idc${big ? ' big' : ''}">
@@ -3683,7 +3684,6 @@ function idCard(big) {
         <div class="idkv"><span>Base</span><b>${esc(WH.name.replace('La&Li ', ''))}</b></div>
         <div class="idkv"><span>Valid till</span><b>${idValidTill()}</b></div></div>
     </div>
-    <div class="idfoot"><span class="idok">${ic('check', 's')} KYC verified</span><span>Verify: ${SAFETY_LINE}</span></div>
   </div>`;
 }
 const idSheet = () => `<div class="overlay idov" data-act="modalClose" data-self="1"><div class="idwrap">
@@ -3707,9 +3707,8 @@ function profileView() {
         <div><b>${partnerFor()}</b><span>With La&Li</span></div>
       </div>
     </div>
-    <div class="idsec"><div class="idsech"><b>Digital ID card</b><span class="xs muted">Tap to show full size</span></div>
-      <button class="idbtn" data-act="idOpen" aria-label="Open your digital ID card">${idCard(false)}</button></div>
     <div class="card menu">
+      ${row('idOpen', '', 'idcard', 'Digital ID', '')}
       <button data-act="aboutToggle" aria-expanded="${open}">${ic('user')}About me<span class="val"><span class="chevr ${open ? 'open' : ''}">${ic('chev', 's')}</span></span></button>
       ${open ? `<div class="aboutbox">
         <div class="kv"><span>Phone</span><b>${PARTNER.phone}</b></div>
@@ -6591,7 +6590,7 @@ if (BOARD) {
       ['Help', T('home', ['act', 'supportOpen']), 'Bottom nav is Home, Ongoing, Payouts, Profile · Help is top right and opens Call La&Li support'],
       ['Help page', T('help'), 'Opens from Help in the Profile menu · Call La&Li support and common questions'],
       ['Profile', T('profile'), 'Profile is the last tab in the bottom nav (where Help was) · no photo on Home'],
-      ['Digital ID card on Profile', T('profile', ['scroll', '.idsec', 'center']), 'Selfie from sign-up, name, advisor ID, base dark store, valid till · tap to show it full size'],
+      ['Digital ID row on Profile', T('profile', ['scroll', '.menu', 'center']), 'A plain row at the top of the list · tap it to open the ID card'],
       ['Digital ID card · full size', T('profile', ['act', 'idOpen']), 'Shown to the customer at the door · tap outside or Close'],
       ['About me open', T('profile', ['act', 'aboutToggle'])],
       ['Travel open · today', T('profile', ['act', 'travelToggle']), 'Drop-down on Profile: appointment, customer and return travel'],
