@@ -56,12 +56,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   input,select,textarea{font-size:16px!important}
   .sheet{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
-@media (max-width:360px){
-  .stat .v{font-size:16px}
-  .stat.big .v{font-size:25px}
-  .seg button{font-size:12px;padding:8px 4px}
-  .timer .count{font-size:24px!important}
-}
 #app{display:flex;flex-direction:column;height:100%;position:relative}
 .statusbar{height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0;font-size:13px;font-weight:600;background:var(--surface)}
 .statusbar .sig{display:flex;gap:5px;align-items:center}
@@ -684,8 +678,6 @@ label.fl{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px;font-
 .calopen .optx{min-width:0}
 .calopen .opt1{display:block;font-size:14px;font-weight:700;color:#7A4A12;letter-spacing:-.01em;line-height:1.2}
 .calopen .opt2{display:block;font-size:12px;font-weight:600;color:#A07647;margin-top:3px}
-@media (max-width:380px){.cev{padding-left:11px;padding-right:9px}.cevr,.cevkm{font-size:11px}.cevpk{font-size:11.5px}.cevgo{right:6px}.calgrid{margin-left:78px;margin-right:6px}.calhr span{left:-78px;width:56px;font-size:10.5px}}
-@media (max-width:350px){.cevpk{gap:5px;font-size:11px}.cevkm{font-size:10.5px}.cevpk svg.i.s{width:14px;height:14px}}
 .calnowbtn{position:relative}
 button.stat{font:inherit;color:inherit;cursor:pointer}button.stat svg{color:var(--muted)}
 .calnowbtn.bell{width:40px;height:40px;border-color:transparent;color:var(--ink)}.calnowbtn.bell svg.i.l{width:24px;height:24px}
@@ -2166,24 +2158,33 @@ button,[data-act]{-webkit-touch-callout:none}
   .lxh{padding:13px 10px;gap:8px}
   .pfhead .grow{min-width:0}
 }
-@media (max-width:380px){
-  .lxh{padding:12px 8px;gap:6px}.lxi{flex-basis:28px;width:28px;height:28px}.lxi svg{width:16px;height:16px}
-  .lxg{flex-basis:26px;width:26px;height:26px}.lxn{font-size:13.5px}
-  .topbar{padding:10px 12px;gap:8px}.topbar .iconbtn{width:36px;height:36px}
-  .topbar:has(.emgwrap) .title{font-size:15px}
-  .custrow{gap:9px!important;padding:7px 8px 7px 12px!important}.custrow b{font-size:14px}.callcust{padding:0 11px;font-size:13px}
-  .stat.big{padding:14px}.stat.big .k{font-size:12.5px}
-  .pfhead{gap:10px}.pfhead .ministars span:nth-child(n+2){display:none}
-}
-@media (max-width:345px){
-  .topbar .emgtop{width:34px;padding:0;justify-content:center}.topbar .emgtop>span:last-child{display:none}
-  .lxi{display:none}
-  .upx-cd{font-size:38px}
-  .nobody{white-space:normal}
-  .ongfloat .ongl{font-size:11.5px}
-}
 /* tablets and phones held sideways: keep the phone column, centred */
 @media (min-width:521px) and (hover:none) and (pointer:coarse){.stage{width:100%!important;max-width:480px!important;margin:0 auto!important}}
+
+/* ===== 28 Dec: fit-to-phone scale. Every phone gets the same 430-wide layout, scaled to its real width, so text is never oversized ===== */
+@media (max-width:520px),(hover:none) and (pointer:coarse){
+  .stage{overflow:hidden}
+  .phone{width:calc(100% / var(--z,1))!important;height:calc(100% / var(--z,1))!important;transform:scale(var(--z,1))!important;transform-origin:0 0!important}
+  /* sheets measure the phone screen, not the browser window */
+  .monthsheet{height:80%}.jobsheet{height:78%}.flashsheet{max-height:82%}.kbsheet{height:82%!important;max-height:82%!important}
+  .pkrlist{max-height:calc(52vh / var(--z,1))}
+  /* calmer sizes for the biggest numbers and headings */
+  .hometop .hello{font-size:19px}.pagetitle h1{font-size:20px}.sec h2,.trsec h2{font-size:16px}
+  .prhead{margin:8px 2px 4px}.prhead>span:first-child{font-size:18px}
+  .upx{padding:14px 14px 12px 18px;gap:8px}.upx-cd{font-size:36px}.upx-lab{font-size:11.5px}
+  .stat.big{padding:13px 14px}.stat.big .v{font-size:24px}.stat.big .k{font-size:13px;margin-top:4px}
+  .retrow{padding:13px 14px}.retrow b,.hllist .lord .grow b{font-size:15.5px}.retrow .xs,.hllist .lord .grow .xs{font-size:13px;margin-top:3px}
+  .hllist .lord{padding:12px 14px}
+  .qcmini b{font-size:16px}.qcmini .qcck span{font-size:12.5px;font-weight:600}.qcmini .qcck b{font-size:18px;line-height:1.25}
+  .tag.paidtag{font-size:13px!important;padding:4px 10px 4px 7px!important;border-radius:10px!important}.tag.paidtag .paidic{width:16px;height:16px;margin-right:5px}
+  .paidbar{min-height:38px;font-size:15px}
+  .pkrepb{font-size:13.5px!important}
+  .instbox .instcount{font-size:36px}.btn.instack{font-size:16px;padding:14px}
+  /* even gaps between blocks: the page gap does the spacing */
+  .content>.tmrbar,.content>.qcmini,.content>.ordstrip,.content>.tbox,.content>.checkline.npall{margin-bottom:0!important}
+  /* product tile lines up with the product name */
+  .pkrow>.thumb,.pkbrand{align-self:flex-start}
+}
 
 </style>
 
@@ -6016,7 +6017,11 @@ let SCALE = 1;
 function fit() {
   if (BOARD) { SCALE = 1; return; }
   const st = document.getElementById('stage'), ph = document.getElementById('phone');
-  if (matchMedia('(max-width:520px), (hover:none) and (pointer:coarse)').matches) { SCALE = 1; st.style.width = st.style.height = ''; return; }
+  if (matchMedia('(max-width:520px), (hover:none) and (pointer:coarse)').matches) {
+    st.style.width = st.style.height = ''; ph.style.transform = '';
+    /* phones: lay out at 430 wide and scale down to the real width (never below 80%, never above 100%) */
+    SCALE = Math.max(.8, Math.min(1, (st.clientWidth || innerWidth) / 430));
+    st.style.setProperty('--z', SCALE); return; }
   SCALE = Math.min(1, (innerHeight - 70) / 864, (innerWidth - 24) / 410);
   ph.style.transform = `scale(${SCALE})`;
   st.style.width = 410 * SCALE + 'px'; st.style.height = 864 * SCALE + 'px';
