@@ -517,7 +517,7 @@ label.fl{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px;font-
 .photo label.btn{cursor:pointer}
 .content.ro label{pointer-events:none;opacity:.6}
 /* read-only controls stay usable while a step is view-only */
-.content.ro [data-act="toggleProfile"],.content.ro [data-act="past"],.content.ro [data-act="kbOpen"],.content.ro [data-act="contact"],.content.ro .demo,.content.ro .demo *,.content.ro .ro-ok{pointer-events:auto}
+.content.ro [data-act="past"],.content.ro [data-act="kbOpen"],.content.ro [data-act="contact"],.content.ro .demo,.content.ro .demo *,.content.ro .ro-ok{pointer-events:auto}
 .autoreason{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--chip);border-radius:10px;padding:9px 11px;font-size:13px}
 .choices{display:flex;flex-direction:column;gap:8px}
 .choices button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
@@ -3909,24 +3909,8 @@ function prodRow(i) {
 
 /* Screen 2 – Task details */
 function details(t) {
-  const pr = t.history.length && t.profile;
-  const tile = (l, v) => `<div style="background:var(--chip);border-radius:10px;padding:8px 10px"><div class="xs muted">${l}</div><div class="small b mt4" style="line-height:1.35">${esc(v)}</div></div>`;
-  const open = ui.profileOpen === t.id, oOpen = ui.orderInfoOpen === t.id;
-  const profile = pr ? `<div class="card">
-      <button class="row sb full-row" style="margin:0;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer" data-act="toggleProfile" aria-expanded="${open}">
-        <span class="row ct" style="gap:8px;margin:0">${ic('sparkle', 's')} Beauty profile · ${esc(t.customer.name.split(' ')[0])}</span>
-        <span class="row muted xs" style="gap:4px">${open ? 'Hide' : 'View'}<span style="display:inline-flex;transform:rotate(${open ? 270 : 90}deg)">${ic('chev', 's')}</span></span></button>
-      ${open ? `<div class="mt"></div>
-      <div class="summary small">${esc(pr.summary)}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        ${tile('Skin type', pr.skin)}${tile('Skin tone', pr.tone)}${tile('Shade match', pr.shade)}${tile('Hair type', pr.hair)}
-      </div>
-      <div style="display:grid;gap:8px;margin-top:8px">${tile('Skin concerns', pr.concerns)}${tile('Fragrance', pr.fragrance)}${tile('Allergies', pr.allergies)}</div>` : ''}
-    </div>`
-    : '';
   const body = `
     ${cancelBanner(t)}
-    ${profile}
     <div class="prhead"><span>Products to carry</span><span class="prcount">${(n => `${n} item${n === 1 ? '' : 's'}`)(t.items.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0))}</span></div>
     ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id, t), null, manifest(t).filter(m => m.kit).map(m => kitCard(t, m)))}
     ${orderDetailsCard(t)}
@@ -5635,7 +5619,6 @@ function act(a, d) {
     case 'sosCall': toast({ safety: `Calling La&Li helpline ${SAFETY_LINE}…`, '112': 'Calling 112…', contact: `Calling ${PARTNER.emergency.split(' ·')[0]}…` }[d.v]); break;
     case 'sosSafe': S.sos = null; ui.sosMin = false; toast("Glad you're safe · the safety team will call to confirm"); break;
     case 'toggleOrderInfo': ui.modal = { type: 'odc', tid: t.id }; break;
-    case 'toggleProfile': ui.profileOpen = ui.profileOpen === t.id ? null : t.id; break;
     case 'custCancel': { const tk = S.tasks[d.id] || S.tasks[ui.demoId] || all().find(x => x.status === 'in_progress') || all().filter(x => x.status === 'accepted').sort((x, y) => x.apptAt - y.apptAt)[0]; if (!tk) { toast('No visit to cancel'); break; } ui.demoId = tk.id; if (!custCancel(tk)) toast('This appointment is already closed'); break; }
     case 'cxOk': { const id = ui.modal && ui.modal.id; ui.modal = null; if (id && S.tasks[id]) { S.view = 'task'; S.taskId = id; ui.viewStage = null; } break; }
     case 'openCx': { const id = d.id === 'demo' ? ui.demoId : d.id, tk = S.tasks[id]; if (!tk) break; tk.cxSeen = true; ui.modal = null; if (tk.status === 'cancelled') { S.view = 'order'; S.orderId = id; } else { S.view = 'task'; S.taskId = id; ui.viewStage = null; } break; }
@@ -6491,10 +6474,9 @@ if (BOARD) {
       ['Tap the notification', T('home', ['act', 'newOrdDemo', { v: 'home' }], ['act', 'newOrdOpen']), "Tapping the notification text opens the new appointment's Task details · the notification stays until she taps the tick"],
     ] },
     { id: 'C', title: 'Before the visit · task details', sub: 'What she sees about the customer and the products before she slides to pick the items', screens: [
-      ['Task details · notes and profile', J('details'), 'Regular customer'],
-      ['Beauty profile open', J('details', ['act', 'toggleProfile'])],
-      ['Task details · first visit', OPEN('WG-1045'), 'No profile yet · locked while a visit runs'],
-      ['Task details · tomorrow', OPEN('WG-1049', ['act', 'toggleProfile', { id: 'WG-1049' }]), 'Profile open · allergies shown as plain info'],
+      ['Task details', J('details'), 'Regular customer'],
+      ['Task details · first visit', OPEN('WG-1045'), 'Locked while a visit runs'],
+      ['Task details · tomorrow', OPEN('WG-1049')],
       ['Added for you · Freebie', J('details', ['act', 'addKind', { v: 'free' }], ['scroll', '.tbox', 'start']), 'Every Added for you product carries one tag: Freebie, Pour or Tester + product · same tag on Task details and Pick items (not on Beauty trial)'],
       ['Added for you · Pour', J('details', ['act', 'addKind', { v: 'pour' }], ['scroll', '.tbox', 'start'])],
       ['Added for you · Tester + product', J('details', ['act', 'addKind', { v: 'tester' }], ['scroll', '.tbox', 'start'])],
