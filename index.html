@@ -2186,6 +2186,56 @@ button,[data-act]{-webkit-touch-callout:none}
   .pkrow>.thumb,.pkbrand{align-self:flex-start}
 }
 
+/* ===== 28 Dec: Hair details · talk about these, then record one voice note ===== */
+.hd{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:#fff;container-type:size;container-name:hd}
+.hdtop{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0}
+.hdtop button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);border-radius:50%}
+.hdtop button:active{background:var(--chip)}
+.hdtop svg.i{width:24px;height:24px;stroke-width:2.1}
+.hdmain{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 24px 18px}
+.hdic,.hdt{background:#fee8ee;color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hdic{width:58px;height:56px;border-radius:15px;margin-left:10px}.hdic svg{width:40px;height:40px}
+.hdh{margin:12px 0 0 10px;font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.1;color:#2a0213}
+.hds{margin:4px 0 0 10px;font-size:16px;color:#5f5559}
+.hdrule{width:46px;height:3.5px;border-radius:3px;background:var(--primary);margin:12px 0 20px 11px}
+.hdlist{display:flex;flex-direction:column;gap:9px}
+.hdrow{display:flex;align-items:center;width:100%;text-align:left;padding:8px 14px 8px 11px;border:1px solid #fbdde6;border-radius:20px;background:#fef9fb}
+.hdrow:active{background:#fef1f5}
+.hdt{width:54px;height:52px;border-radius:15px}.hdt svg{width:32px;height:32px}
+.hdrow i{flex:0 0 auto;width:1.5px;height:36px;background:#fbdde6;margin:0 12px}
+.hdrow .grow{display:block}.hdrow b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#2a0213}
+.hdrow small{display:block;font-size:13.5px;line-height:1.35;color:#5f5559;margin-top:1px}
+.hdrow small.on{color:var(--primary);font-weight:600}
+.hdrow>svg.i{width:20px;height:20px;color:var(--primary);stroke-width:2.2;margin-left:6px}
+.hdrec{flex:0 0 auto;background:#fef3f6;border-radius:44px 44px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.hdmic{display:flex;align-items:center;justify-content:center;gap:24px}
+.hdbars{display:flex;align-items:center;gap:7.5px;height:46px}
+.hdbars i{width:5.5px;height:var(--h);border-radius:3px;background:#f1a7bf;transition:height .09s linear}
+.hdbtn{position:relative;width:132px;height:132px;border-radius:50%;background:#fddae4;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.hdbtn>span{width:110px;height:110px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.hdbtn:active>span{transform:scale(.96)}.hdbtn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.hdbtn svg{width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hdbtn svg.f{fill:currentColor;stroke:none}
+.hdbtn.play{background:conic-gradient(var(--primary) calc(var(--pg,0)*1turn),#fddae4 0)}
+.hdbtn.play>span{box-shadow:0 0 0 6px #fef3f6}
+.hdrec h2{margin-top:12px;font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--primary)}
+.hdrec p{margin-top:2px;font-size:15px;color:#6a5f63}
+.hdchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:38px;padding:0 18px;border-radius:999px;background:#fee0e8;color:var(--primary);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.hdchip svg.i{width:19px;height:19px}.hdchip.live{font-weight:700}.hdchip.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#d92d20;animation:hdblink 1.1s ease-in-out infinite}
+@keyframes hdblink{50%{opacity:.25}}
+.hdacts{display:flex;gap:10px;width:100%;margin-top:14px}.hdacts .btn{flex:1;min-height:46px;white-space:nowrap;padding:0 10px}
+.hderr{margin-top:12px;font-size:13.5px;line-height:1.4;color:#a11a2b;font-weight:600}.hderr button{display:block;margin:6px auto 0;min-height:32px;font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.hdq{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.01em}.hdqs{font-size:14px;color:var(--muted);margin:2px 0 14px}
+.hdmenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font-size:15.5px;font-weight:600;border-bottom:1px solid var(--line2)}.hdmenu button:last-child{border-bottom:0}
+.hdmenu button.red{color:#b3121a}
+.hdlink .hdst{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:10px;font-size:13px;font-weight:600;color:var(--muted)}.hdlink .hdst.ok{color:var(--ok)}
+/* shorter phones: tighten so the mic never leaves the screen */
+@container hd (max-height:845px){.hdic{width:50px;height:48px}.hdic svg{width:34px;height:34px}.hdh{font-size:28px;margin-top:9px}.hds{font-size:15px;margin-top:2px}.hdrule{margin:9px 0 14px 11px}.hdlist{gap:7px}.hdrow{padding:6px 14px 6px 10px}.hdt{width:48px;height:46px}.hdrec{padding-top:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.hdbtn{width:112px;height:112px}.hdbtn>span{width:92px;height:92px}.hdbtn svg{width:42px;height:42px}.hdrec h2{margin-top:9px;font-size:19px}.hdchip,.hdacts{margin-top:10px}}
+@container hd (max-height:690px){.hdic{display:none}.hdh{margin-top:0;font-size:25px}.hdbtn{width:92px;height:92px}.hdbtn>span{width:76px;height:76px}.hdbtn svg{width:34px;height:34px}.hdrec{border-radius:32px 32px 0 0}.hdchip{min-height:32px;font-size:13.5px}}
+/* nothing floats over the recorder */
+#app:has(.hd)~.sbtn{display:none}
+@media (prefers-reduced-motion:reduce){.hdchip.live::before{animation:none}}
+
 </style>
 
 </head>
@@ -2814,6 +2864,7 @@ const ACK_FROM = 60 * MIN, ACK_STEP = 5 * MIN, ACK_N = 3;
 const PAY_NAME = { app: 'Customer app', upi: 'UPI QR', cash: 'Cash', card: 'Card', link: 'Customer app' };
 
 function seed() {
+  hdWipe();
   { const d = new Date(REAL_NOW()); d.setHours(DEMO_START[0], DEMO_START[1], 0, 0); CLOCK_OFF = d.getTime() - REAL_NOW(); }
   const now = Date.now();
   const dayAt = (off, h, m) => { const d = new Date(Date.now()); d.setDate(d.getDate() + off); d.setHours(h, m, 0, 0); return d.getTime(); };
@@ -4319,6 +4370,7 @@ function trial(t) {
   };
 
     const body = `
+    ${hdLink(t)}
     <div class="checkline npall" role="checkbox" aria-checked="${!!p.npAll}" tabindex="0" data-act="npAll"><span class="chk ${p.npAll ? 'on' : ''}">${p.npAll ? ic('check', 's') : ''}</span><div class="grow"><div class="b">Not buying anything</div></div></div>
     ${(() => { const G = g => t.items.filter(i => grpOf(t, i) === g), tr = G('try'), ad = G('added'), by = G('buy'), su = a => a.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0);
       const hd = (l, n, x) => `<div class="tbh${x ? ' tbh2' : ''}"><b>${l}</b><span class="tbc">${n}</span></div>`;
@@ -4330,6 +4382,139 @@ function trial(t) {
   return { body, foot: `<div class="footcol">${sl}</div>` };
 }
 
+
+/* =========================================================
+   HAIR DETAILS (opens from Beauty trial)
+   She talks through four topics and records one voice note. Tapping a topic notes it down as well.
+   The recording stays in this browser (IndexedDB); nothing is uploaded.
+   ========================================================= */
+const HD_TOPICS = [
+  ['type', 'Hair type', ['Straight', 'Wavy', 'Curly', 'Coily'], '<path d="M9.2 5c-3 4.5 2.4 9.500 0 14M14.200 5c-3 4.500 2.400 9.500 0 14M19.200 5c-3 4.500 2.400 9.500 0 14" transform="translate(-2.200 0)"/>'],
+  ['texture', 'Hair texture', ['Fine', 'Medium', 'Coarse'], '<path d="M4 19c6-2.500 4.500-11.500 9.500-14M11 19c6-2.500 4-11.500 9-14"/>'],
+  ['density', 'Hair density', ['Low', 'Medium', 'High'], '<path d="M12 3.500 21 8l-9 4.500L3 8zM3 12.300l9 4.500 9-4.500M3 16.500l9 4.500 9-4.500"/>'],
+  ['concerns', 'Hair concerns', ['Frizz', 'Hair fall', 'Dryness', 'Dandruff'], '<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.200M12 16.300h.01"/>']
+];
+const HD_HAIR = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 9.500C18.500 5.500 10.500 10 10.500 17.500c0 5.500-4.800 6.500-4.200 11.500.4 3.500-1.800 5.500-2 10M27 9.500c-6 .5-11 4.500-11 10.500 0 5.500-4.800 6.500-4.200 11.500.3 3-1 4.500-1.200 7.500M27 9.500c-3 3-5.500 6.500-5.500 11.500 0 5.500-4.600 6.500-4 11.500.3 2.500-.8 4-.9 6.500"/><path d="M27 9.500c7.500-3.500 11.500 2.500 11.500 9 0 5.500 5 6.500 4.200 11.500-.4 3 1.300 5 2 7.500"/><path stroke-width="2.800" d="M38 26c-1.800 4 1.200 6.500.2 11.500"/></svg>';
+const hdSvg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const hdFmt = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+const HD_MAX = 300;   /* a note stops by itself at 5 minutes */
+const HD_BARS = [.34, .62, 1, .62, .34];
+var HD = { live: null, busy: false, blob: null, id: null, err: null, audio: null };   /* var: seed() may run before this line */
+function hdStore(mode, fn) {
+  return new Promise((ok, no) => {
+    const o = indexedDB.open('lali-hair-notes', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('notes');
+    o.onerror = () => no(o.error);
+    o.onsuccess = () => { const tx = o.result.transaction('notes', mode), r = fn(tx.objectStore('notes')); tx.oncomplete = () => { o.result.close(); ok(r && r.result); }; tx.onerror = tx.onabort = () => no(tx.error); };
+  });
+}
+/* a fresh demo day also clears any recorded voice */
+function hdWipe() { try { if (typeof HD === 'object' && HD) { hdStop(false); if (HD.audio) HD.audio.pause(); HD.blob = null; HD.id = null; HD.err = null; } hdStore('readwrite', st => st.clear()).catch(() => {}); } catch (e) {} }
+const hdOf = t => (t.p.hair = t.p.hair || { sel: {}, rec: null });
+function hdLink(t) {
+  const h = t.p.hair || {}, r = h.rec, n = Object.values(h.sel || {}).filter(v => v.length).length;
+  return `<button class="card odcrow hdlink" data-act="hairOpen"><span class="row" style="gap:9px">${ic('mic', 's')}<b>Hair details</b></span><span class="hdst${r ? ' ok' : ''}">${r ? `${ic('check', 's')}Recorded ${hdFmt(r.dur)}` : n ? `${n} of 4 noted` : 'Record'}</span><span class="odcgo">${ic('chev', 's')}</span></button>`;
+}
+const hdBars = () => `<span class="hdbars" aria-hidden="true">${HD_BARS.map(v => `<i style="--h:${v * 100}%"></i>`).join('')}</span>`;
+const hdPlaying = () => !!(HD.audio && !HD.audio.paused && !HD.audio.ended);
+const HD_PLAY = '<svg class="f" viewBox="0 0 24 24"><path d="M8.500 5.300v13.400a.8.8 0 0 0 1.200.7l10.500-6.700a.8.8 0 0 0 0-1.400L9.700 4.600a.8.8 0 0 0-1.200.7z"/></svg>', HD_PAUSE = '<svg class="f" viewBox="0 0 24 24"><rect x="6.500" y="5" width="4" height="14" rx="1.200"/><rect x="13.500" y="5" width="4" height="14" rx="1.200"/></svg>';
+function hairView(t) {
+  const h = hdOf(t), r = h.rec, live = HD.live;
+  const row = ([k, l, opts, svg]) => { const v = h.sel[k] || []; return `<button class="hdrow" data-act="hairTopic" data-v="${k}"><span class="hdt">${hdSvg(svg)}</span><i></i><span class="grow"><b>${l}</b><small class="${v.length ? 'on' : ''}">${esc(v.length ? v.join(', ') : opts.map((o, i) => i ? o.toLowerCase() : o).join(', '))}</small></span>${ic('chev', 's')}</button>`; };
+  const err = HD.err ? `<div class="hderr" role="alert">${esc(HD.err)}<button data-act="hairSample">Try with a sample recording</button></div>` : '';
+  const panel = live ? `
+      <div class="hdmic">${hdBars()}<button class="hdbtn" data-act="hairStop" aria-label="Stop recording"><span><svg class="f" viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="2.500"/></svg></span></button>${hdBars()}</div>
+      <h2>Recording…</h2><p>Tap to stop when you are done</p>
+      <span class="hdchip live" id="hdClock">${hdFmt((performance.now() - live.t0) / 1000)}</span>`
+    : r ? `
+      <div class="hdmic">${hdBars()}<button class="hdbtn play" id="hdPlay" data-act="hairPlay" aria-label="${hdPlaying() ? 'Pause' : 'Listen to the recording'}"><span>${hdPlaying() ? HD_PAUSE : HD_PLAY}</span></button>${hdBars()}</div>
+      <h2>Hair details recorded</h2><p id="hdTime">${hdFmt(r.dur)} · tap to listen</p>${err}
+      <div class="hdacts"><button class="btn ghost" data-act="hairRec">Record again</button><button class="btn" data-act="hairClose">Done</button></div>`
+    : `
+      <div class="hdmic">${hdBars()}<button class="hdbtn" data-act="hairRec" aria-label="Tap and start speaking"><span>${hdSvg(IC.mic)}</span></button>${hdBars()}</div>
+      <h2>Tap and start speaking</h2><p>Record your hair details in one go</p>${err}
+      <span class="hdchip">${ic('clock', 's')}~ 1–2 minutes</span>`;
+  return `<section class="hd" aria-label="Hair details">
+    <header class="hdtop"><button data-act="hairClose" aria-label="Back">${ic('back')}</button><button data-act="hairMenu" aria-label="More options"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="4.500" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.500" cy="12" r="2"/></g></svg></button></header>
+    <main class="hdmain content-hd"><div class="hdic">${HD_HAIR}</div><h1 class="hdh">Hair details</h1><p class="hds">Talk about these</p><div class="hdrule"></div>
+      <div class="hdlist">${HD_TOPICS.map(row).join('')}</div></main>
+    <div class="hdrec" aria-live="polite">${panel}</div>
+  </section>`;
+}
+function hairSheet(m) {
+  const t = T(); if (!t) return '';
+  if (m.type === 'hairMenu') return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet"><div class="grab"></div><div class="hdmenu">
+      <button class="red" data-act="hairSos">${ic('alert')}Emergency</button>
+      <button data-act="supportOpen">${ic('headset')}Help</button>
+      ${hdOf(t).rec && !HD.live ? `<button data-act="hairDel">${ic('x')}Delete recording</button>` : ''}</div></div></div>`;
+  const [k, l, opts] = HD_TOPICS.find(x => x[0] === m.k), v = hdOf(t).sel[k] || [];
+  return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="${l}"><div class="grab"></div>
+    <div class="hdq">${l}</div><div class="hdqs">${k === 'concerns' ? 'Choose all that apply' : 'Choose one'}</div>
+    <div class="pchips">${opts.map(o => `<button class="pchip${v.includes(o) ? ' on' : ''}" aria-pressed="${v.includes(o)}" data-act="hairPick" data-k="${k}" data-v="${o}">${o}</button>`).join('')}</div>
+    <button class="btn full" style="margin-top:20px" data-act="modalClose">Done</button></div></div>`;
+}
+/* a soft hum, used only for the labelled sample when the microphone is not available */
+function hdSample(ctx) {
+  const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(), out = ctx.createMediaStreamDestination();
+  o.frequency.value = 180; g.gain.value = .1; l.frequency.value = 1.3; lg.gain.value = .09;
+  l.connect(lg).connect(g.gain); o.connect(g).connect(out); o.start(); l.start(); return out.stream;
+}
+function hdLevels(v) { document.querySelectorAll('.hdbars').forEach(b => [...b.children].forEach((x, i) => { const h = Math.max(.14, Math.min(1, HD_BARS[i] * (.25 + v * 6))); x.style.setProperty('--h', Math.round(h * 100) + '%'); })); }
+async function hdRecord(sample) {
+  const t = T(); if (!t || HD.busy || HD.live) return;
+  HD.busy = true; HD.err = null; if (HD.audio) HD.audio.pause();
+  let stream, ctx;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    if (!window.MediaRecorder) throw new Error('unsupported');
+    if (!sample && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) throw new DOMException('', 'NotAllowedError');
+    stream = sample ? hdSample(ctx) : await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (ui.hair !== t.id) throw new DOMException('', 'AbortError');   /* she left while the permission box was open */
+    const rec = new MediaRecorder(stream), chunks = [], an = ctx.createAnalyser(), buf = new Uint8Array(an.fftSize);
+    ctx.createMediaStreamSource(stream).connect(an);
+    const me = HD.live = { rec, keep: true, t0: performance.now(), id: t.id };
+    const timer = setInterval(() => {
+      an.getByteTimeDomainData(buf); let q = 0; for (const x of buf) q += ((x - 128) / 128) ** 2;
+      hdLevels(Math.sqrt(q / buf.length));
+      const sec = (performance.now() - me.t0) / 1000, c = document.getElementById('hdClock'); if (c) c.textContent = hdFmt(sec);
+      if (sec >= HD_MAX) hdStop(true);
+    }, 90);
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const dur = (performance.now() - me.t0) / 1000; clearInterval(timer); stream.getTracks().forEach(x => x.stop()); ctx.close(); HD.live = null;
+      const k = S.tasks[me.id];
+      if (me.keep && k && chunks.length && dur >= 1) {
+        HD.blob = new Blob(chunks, { type: rec.mimeType }); HD.id = me.id; hdOf(k).rec = { dur, at: Date.now() };
+        hdStore('readwrite', st => st.put(HD.blob, me.id)).catch(() => {});   /* still playable now, even if the browser refuses to store it */
+      } else if (me.keep) HD.err = 'That was too short. Tap the mic and try again.';
+      render();
+    };
+    rec.start();
+  } catch (e) {
+    if (stream) stream.getTracks().forEach(x => x.stop()); if (ctx) ctx.close(); HD.live = null;
+    HD.err = e.name === 'AbortError' ? null : e.name === 'NotFoundError' ? 'No microphone found on this device.' : e.name === 'NotAllowedError' ? 'The microphone is off. Allow it in your browser, then tap the mic again.' : 'Recording could not start. Please try again.';
+  }
+  HD.busy = false; render();
+}
+function hdStop(keep) { const l = HD.live; if (l && l.rec.state !== 'inactive') { l.keep = keep; l.rec.stop(); } }
+function hdSync() {
+  const t = T(), b = document.getElementById('hdPlay'); if (!t || !b || !hdOf(t).rec) return;
+  const on = hdPlaying(), dur = hdOf(t).rec.dur, at = HD.audio.ended ? 0 : HD.audio.currentTime;
+  b.style.setProperty('--pg', Math.min(1, at / dur)); b.querySelector('span').innerHTML = on ? HD_PAUSE : HD_PLAY; b.setAttribute('aria-label', on ? 'Pause' : 'Listen to the recording');
+  const x = document.getElementById('hdTime'); if (x) x.textContent = on || at ? `${hdFmt(at)} of ${hdFmt(dur)}` : `${hdFmt(dur)} · tap to listen`;
+}
+async function hdPlay() {
+  const t = T(); if (!t) return;
+  if (!HD.audio) { HD.audio = new Audio(); ['timeupdate', 'play', 'pause', 'ended'].forEach(e => HD.audio.addEventListener(e, hdSync)); }
+  if (hdPlaying()) { HD.audio.pause(); return; }
+  try {
+    if (HD.id !== t.id || !HD.blob) { HD.blob = await hdStore('readonly', st => st.get(t.id)); HD.id = t.id; HD.src = null; }
+    if (!HD.blob) throw new Error('gone');
+    if (HD.src !== HD.blob) { if (HD.url) URL.revokeObjectURL(HD.url); HD.audio.src = HD.url = URL.createObjectURL(HD.blob); HD.src = HD.blob; }
+    await HD.audio.play();
+  } catch (e) { if (e.name !== 'AbortError') { HD.err = 'This recording could not be played. Please record again.'; render(); } }
+}
+addEventListener('pagehide', () => hdStop(true));
 
 /* Screen 7 – Basket */
 function basket(t) {
@@ -5066,6 +5251,7 @@ function modalView() {
   const m = ui.modal; if (!m) return '';
   if (m.type === 'jobs') return jobsSheet();
   if (m.type === 'idcard') return idSheet();
+  if (m.type === 'hairTopic' || m.type === 'hairMenu') return hairSheet(m);
   if (m.type === 'kb') return kbSheet((m.tid && S.tasks[m.tid]) || T());
   if (m.type === 'support') {
     const calls = [['support', 'headset', 'Call La&Li support', 'Our team is one call away']];
@@ -5250,16 +5436,20 @@ function renderScreen() {
   all();
   const app = document.getElementById('app'); const mk = ui.modal ? [ui.modal.type, ui.modal.step || '', ui.modal.sheet ? 1 : 0, ui.modal.tid || '', ui.modal.sku || ''].join(':') : '';
   app.className = mk && mk === ui.lastMk ? 'noanim' : ''; ui.lastMk = mk;
-  const prev = app.querySelector('.content');
+  const prev = app.querySelector('.content'), hdY = (app.querySelector('.hdmain') || {}).scrollTop || 0;
   const key = S.view + S.tab + (S.taskId || '') + (S.orderId || '') + (S.view === 'task' && T() ? stageOf(T()) : '') + (ui.viewStage || '') + (ui.later || '') + (ui.prPage ? 'pp' : '');
   const scroll = prev && key === lastKey ? prev.scrollTop : 0;
   let main;
-  if (S.view === 'task' && T()) main = taskView(T());
+  const hair = ui.hair && S.view === 'task' && S.taskId === ui.hair && T() && stageOf(T()) === 'trial';
+  if (ui.hair && !hair) { ui.hair = null; hdStop(true); if (HD.audio) HD.audio.pause(); }
+  if (hair) main = hairView(T());
+  else if (S.view === 'task' && T()) main = taskView(T());
   else if (S.view === 'order' && S.tasks[S.orderId]) main = orderDetail(S.tasks[S.orderId]);
   else { S.view = 'tabs'; main = ({ home: homeView, live: liveTabView, orders: ordersView, attendance: attendanceView, money: moneyView, legal: legalView, payouts: payoutsView, profile: profileView, help: helpView }[S.tab] || homeView)(); if (S.view !== 'task') main += navBar(); /* the Ongoing tab can open a visit that already has its own nav bar */ }
   app.innerHTML = `<div class="statusbar"><span id="clock"></span><span class="sig">${ic('nav', 's')}<span class="bat"></span></span></div>`
-    + main + supportFab() + modalView() + notifView() + sosView() + instantView() + newOrderPopView() + '';
+    + main + (hair ? '' : supportFab()) + modalView() + notifView() + sosView() + instantView() + newOrderPopView() + '';
   const c = app.querySelector('.content'); if (c) c.scrollTop = scroll;
+  if (hair) { app.querySelector('.hdmain').scrollTop = hdY; if (HD.audio) hdSync(); }
   lastKey = key;
   document.getElementById('demoOtp').innerHTML = 'Demo · any 4-digit OTP works';
   paintJump();
@@ -5473,6 +5663,17 @@ function act(a, d) {
       ui.modal = null; S.view = 'task'; S.taskId = d.id; ui.viewStage = null; ui.later = null; S.tasks[d.id].isNew = false; ui.otp = ''; ui.otpErr = false; ui.cash = ''; break;
     case 'modal': ui.modal = { type: d.type, id: d.id || S.taskId, item: d.item, reason: '', note: '' }; break;
     case 'past': ui.modal = { type: 'past', id: d.id }; break;
+    case 'hairOpen': if (t && stageOf(t) === 'trial') { ui.hair = t.id; HD.err = null; } break;
+    case 'hairClose': if (HD.live) { hdStop(true); break; } ui.hair = null; HD.err = null; if (HD.audio) HD.audio.pause(); break;   /* back while recording keeps the note and shows it */
+    case 'hairRec': hdRecord(false); break;
+    case 'hairSample': hdRecord(true); break;
+    case 'hairStop': hdStop(true); break;
+    case 'hairPlay': hdPlay(); return;
+    case 'hairTopic': ui.modal = { type: 'hairTopic', k: d.v }; break;
+    case 'hairPick': { const h = hdOf(t), v = h.sel[d.k] || [], on = v.includes(d.v); h.sel[d.k] = d.k === 'concerns' ? (on ? v.filter(x => x !== d.v) : v.concat(d.v)) : (on ? [] : [d.v]); break; }
+    case 'hairMenu': ui.modal = { type: 'hairMenu' }; break;
+    case 'hairSos': ui.modal = null; act('sosStart', {}); return;
+    case 'hairDel': if (HD.audio) HD.audio.pause(); hdOf(t).rec = null; HD.blob = null; hdStore('readwrite', st => st.delete(t.id)).catch(() => {}); ui.modal = null; break;
     case 'idOpen': ui.modal = { type: 'idcard' }; break;
     case 'modalClose': if (ui.speaking) stopSpeak(); if (ui.modal && ui.modal.type === 'kb' && ui.learnBack) { const lb = ui.learnBack; ui.learnBack = null; ui.modal = { type: 'learn', step: 'cards', tid: lb.tid, i: lb.i, tab: {}, sheet: lb.sheet, full: lb.full, open: lb.open }; break; } if (ui.modal && ui.modal.type === 'notifs') (S.notifs || []).forEach(n => { n.read = true; }); ui.modal = null; ui.dd = null; break;
     case 'ddToggle': ui.dd = ui.dd === d.k ? null : d.k; break;
@@ -6562,6 +6763,10 @@ if (BOARD) {
       ['6a · Final basket · Paid', J('basket', ['scroll', '.paidtag', 'center']), 'Final basket: the paid product is listed with its price and the Paid tag'],
       ['6d · Handover photo · Paid', J('close', ['scroll', '.paidtag', 'center']), 'Handover: the paid product carries the Paid tag in the hand-over list'],
     ] },
+    { id: 'T', title: 'Hair details', sub: 'Opens from Beauty trial: four topics to talk about, then one voice note', screens: [
+      ['Hair details · before recording', J('trial', ['act', 'hairOpen']), 'Tap the mic to record in one go · tap a topic to note it down'],
+      ['Hair details · topic open', J('trial', ['act', 'hairOpen'], ['act', 'hairTopic', { v: 'type' }]), 'Choose one, or all that apply for concerns'],
+    ] },
     { id: 'H', title: 'Payment', sub: 'How the customer pays', screens: [
       ['6a · Final basket', J('basket')],
       ['6b · Sent to her app', J('sent')],
@@ -6652,7 +6857,7 @@ if (BOARD) {
   phone.insertAdjacentHTML('beforeend', `
     <button class="sbtn" id="sBtn" aria-label="Open a screen" aria-expanded="false" aria-controls="sPick">S</button>
     <div class="spick" id="sPick" role="listbox" aria-label="Screens">
-      <div class="sphead"><div style="flex:1"><b>New appointment</b><p id="sCount"></p></div><button id="sReset">Reset demo</button></div>
+      <div class="sphead"><div style="flex:1"><b>Demo screens</b><p id="sCount"></p></div><button id="sReset">Reset demo</button></div>
       <input hidden class="spq" id="sQ" type="search" placeholder="Search a screen or what it shows" aria-label="Search screens"><div class="splist" id="sList"></div>
     </div>`);
 
@@ -6784,13 +6989,14 @@ if (BOARD) {
 
   const total = F.reduce((n, f) => n + f.screens.length, 0);
   /* the two options on the S screen: each key points at a screen in FLOWS */
-  const S_OPTS = [
+  const S_OPTS = [   /* the third one is a shortcut to the new Hair details screen */
     ['K:0', 'clock', 'Instant appointment view', 'Full popup with a countdown and Acknowledge'],
     ['R:0', 'bell', 'Normal notification flow', 'Notification drops in from the top with a tick'],
+    ['T:0', 'mic', 'Hair details screen', 'Talk about hair and record a voice note'],
   ];
   function draw() {
     list.innerHTML = S_OPTS.map(([k, i, t, s]) => `<button class="sopt" role="option" aria-selected="${cur === k}" data-go="${k}"><span class="soi">${ic(i)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${ic('chev', 's')}</button>`).join('');
-    document.getElementById('sCount').textContent = 'Choose how it reaches the advisor';
+    document.getElementById('sCount').textContent = 'Choose what to open';
   }
   /* full list of every screen, kept but not shown */
   function drawAll() {
