@@ -1635,6 +1635,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 #app.ob .brandbar .btx{display:flex;flex-direction:column;gap:1px}
 #app.ob .brandbar b.blogo{font-size:27px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--primary)}
 
+/* Beauty profile drop-down (repeat customers) */
+.pfd>summary{list-style:none;cursor:pointer;min-height:28px}.pfd>summary::-webkit-details-marker{display:none}
+.pfgo{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--primary)}.pfgo::before{content:"View"}.pfgo svg{transform:rotate(90deg);transition:transform .15s}
+.pfd[open] .pfgo::before{content:"Hide"}.pfd[open] .pfgo svg{transform:rotate(270deg)}
 /* Customer profile */
 .pintro .pcount{font-size:13px;color:var(--ink2);white-space:nowrap}.pintro .pcount b{font-size:20px;color:var(--primary)}
 .pbar{height:6px;border-radius:99px;background:#eee5e8;margin-top:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .25s}
@@ -2863,6 +2867,17 @@ const SLOT_OK = m => (m >= 540 && m <= 780) || (m >= 960 && m <= 1140);
 const ACK_FROM = 60 * MIN, ACK_STEP = 5 * MIN, ACK_N = 3;
 const PAY_NAME = { app: 'Customer app', upi: 'UPI QR', cash: 'Cash', card: 'Card', link: 'Customer app' };
 
+/* Repeat customer: second La&Li visit, today 1 PM. Also added to a day that was already saved in this browser */
+function repeatOrder() {
+  const d = new Date(Date.now()); d.setHours(13, 0, 0, 0); const a = d.getTime();
+  return { id: 'WG-1047', otp: '6359', customer: { name: 'Naina Verma', phone: '+91 98XXX XX463', gender: 'Female' }, address: { line1: 'Flat 1206, Tower 4, Emaar Palm Drive', area: 'Sector 66, Gurugram 122018', landmark: 'Golf Course Extension Road' },
+    instructions: 'Please call when you reach the gate.', p: {}, status: 'accepted', ackAt: Date.now() - 2 * HR, toStore: [3.8, 14], pickupAt: a - PICKUP_LEAD, apptAt: a, apptEnd: a + 60 * MIN, travelMins: 15, distance: '4.6 km',
+    profile: { skin: 'Normal to dry', tone: 'Medium · neutral undertone', shade: 'Not matched yet', concerns: 'Dryness in winter', allergies: 'None known', fragrance: 'Likes soft florals · dislikes very sweet scents', hair: 'Wavy, coloured, frizzy ends',
+      summary: 'Coloured, wavy hair with frizz at the ends. Bought the Olaplex No.3 last time and wants to try a hair oil next.' },
+    history: [{ id: 'WG-0954', date: 'Sat, 14 Nov 2026', time: '4:00 PM', pay: 'UPI · Google Pay', partner: 'Priya Sharma', items: [{ sku: 'H1', st: 'tried', bought: 1 }, { sku: 'F2', st: 'tried', bought: 0 }, { sku: 'B2', st: 'skipped', bought: 0 }] }],
+    items: [{ sku: 'H2', tester: 1, sealed: 1 }, { sku: 'F1', tester: 1, sealed: 1 }, { sku: 'B1', tester: 1, sealed: 1 }] };
+}
+
 function seed() {
   hdWipe();
   { const d = new Date(REAL_NOW()); d.setHours(DEMO_START[0], DEMO_START[1], 0, 0); CLOCK_OFF = d.getTime() - REAL_NOW(); }
@@ -2905,6 +2920,7 @@ function seed() {
       status: 'accepted', ackAt: now - 3 * HR, toStore: [6.3, 21], ...when(dayAt(0, 11, 30)), travelMins: 20, distance: '6.1 km',
       items: [{ sku: 'F2', tester: 1, sealed: 1 }, { sku: 'H2', tester: 1, sealed: 1 }, { sku: 'B2', tester: 1, sealed: 1 }, { sku: 'M2', tester: 1, sealed: 1 }]
     }),
+    'WG-1047': repeatOrder(),
     'WG-1049': base('WG-1049', '5502', 'Kavya Singh', '+91 97XXX XX331', 'Flat 702, Tower 3, Central Park II', 'Sector 48, Gurugram 122018', 'Sohna Road entry gate', {
       status: 'accepted', instructions: 'Please bring fragrance testers in sealed boxes.',
       profile: { skin: 'Dry, sensitive', tone: 'Fair · cool undertone', shade: 'Estée Lauder Double Wear 2C0 Cool Vanilla', concerns: 'Redness, sensitivity', allergies: 'Fragranced skincare', fragrance: 'Likes soft musk · dislikes strong citrus', hair: 'Straight, fine',
@@ -2977,6 +2993,7 @@ function seed() {
 function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 19 && s.realDay === new Date(REAL_NOW()).toDateString() ? s : null; } catch (e) { return null; } }
 function save() { if (BOARD) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load() || seed(); CLOCK_OFF = S.clockOff || 0;
+if (S.tasks && !S.tasks['WG-1047']) { S.tasks['WG-1047'] = repeatOrder(); S.order.push('WG-1047'); }
 if (!BOARD && !S.onboarded) S.onboarded = true;   /* mobile build: no sign-up on open, the app starts on Home */
 const ui = { viewStage: null, modal: null, toast: null, editAddr: false, otp: '', otpErr: false, cash: '' };
 let toastTimer = null, lastKey = '';
@@ -3958,9 +3975,21 @@ function prodRow(i) {
 }
 
 /* Screen 2 – Task details */
+/* Repeat customers: beauty profile drop-down, open by default; stays closed once she closes it */
+function profileCard(t) {
+  const pr = t.history.length && t.profile; if (!pr) return '';
+  const first = esc(t.customer.name.split(' ')[0]);
+  const box = (l, v) => `<div style="background:var(--chip);border-radius:10px;padding:8px 10px"><div class="xs muted">${l}</div><div class="small b mt4" style="line-height:1.35">${esc(v)}</div></div>`;
+  return `<details class="card pfd" data-pf="${t.id}" ${(ui.pfShut || {})[t.id] ? '' : 'open'}><summary class="row sb"><span class="row b" style="gap:8px">${ic('sparkle', 's')} Beauty profile · ${first}</span><span class="pfgo">${ic('chev', 's')}</span></summary>
+    <div class="summary small mt">${esc(pr.summary)}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${box('Allergies', pr.allergies)}${box('Hair', pr.hair)}${box('Skin type', pr.skin)}${box('Skin tone', pr.tone)}${box('Skin concerns', pr.concerns)}${box('Shade match', pr.shade)}</div>
+    <div style="margin-top:8px">${box('Fragrance', pr.fragrance)}</div></details>`;
+}
+document.addEventListener('toggle', e => { const id = e.target.dataset && e.target.dataset.pf; if (id) (ui.pfShut = ui.pfShut || {})[id] = !e.target.open; }, true);
 function details(t) {
   const body = `
     ${cancelBanner(t)}
+    ${profileCard(t)}
     <div class="prhead"><span>Products to carry</span><span class="prcount">${(n => `${n} item${n === 1 ? '' : 's'}`)(t.items.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0))}</span></div>
     ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id, t), null, manifest(t).filter(m => m.kit).map(m => kitCard(t, m)))}
     ${orderDetailsCard(t)}
@@ -4370,7 +4399,7 @@ function trial(t) {
   };
 
     const body = `
-    ${hdLink(t)}
+    ${HAIR_ON ? hdLink(t) : ''}
     <div class="checkline npall" role="checkbox" aria-checked="${!!p.npAll}" tabindex="0" data-act="npAll"><span class="chk ${p.npAll ? 'on' : ''}">${p.npAll ? ic('check', 's') : ''}</span><div class="grow"><div class="b">Not buying anything</div></div></div>
     ${(() => { const G = g => t.items.filter(i => grpOf(t, i) === g), tr = G('try'), ad = G('added'), by = G('buy'), su = a => a.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0);
       const hd = (l, n, x) => `<div class="tbh${x ? ' tbh2' : ''}"><b>${l}</b><span class="tbc">${n}</span></div>`;
@@ -4388,6 +4417,7 @@ function trial(t) {
    She talks through four topics and records one voice note. Tapping a topic notes it down as well.
    The recording stays in this browser (IndexedDB); nothing is uploaded.
    ========================================================= */
+const HAIR_ON = false;   /* 29 Dec: Hair details is out of the flow for now; set to true to bring back its row on Beauty trial */
 const HD_TOPICS = [
   ['type', 'Hair type', ['Straight', 'Wavy', 'Curly', 'Coily'], '<path d="M9.2 5c-3 4.5 2.4 9.500 0 14M14.200 5c-3 4.500 2.400 9.500 0 14M19.200 5c-3 4.500 2.400 9.500 0 14" transform="translate(-2.200 0)"/>'],
   ['texture', 'Hair texture', ['Fine', 'Medium', 'Coarse'], '<path d="M4 19c6-2.500 4.500-11.500 9.500-14M11 19c6-2.500 4-11.500 9-14"/>'],
@@ -5234,7 +5264,7 @@ function jobsSheet() {
   const row = t => { const [tone, label] = jobState(t);
     return `<button class="jcard ${tone}" data-act="open" data-id="${t.id}">
       ${label ? `<span class="jchip">${esc(label)}</span>` : ''}
-      <span class="jrow"><span class="grow"><span class="jtime">${fmtT(t.apptAt)} – ${fmtT(t.apptEnd)}</span><span class="jname">${esc(t.customer.name)}</span></span>
+      <span class="jrow"><span class="grow"><span class="jtime">${fmtT(t.apptAt)} – ${fmtT(t.apptEnd)}</span><span class="jname">${esc(t.customer.name)}${t.history.length ? ' <span class="cevtag">Repeat</span>' : ''}</span></span>
         <span class="jgo">${ic('arrow', 's')}</span></span>
       <span class="jmeta">${ic('pin', 's')}${esc(t.address.area.split(',')[0])}<span class="sep"></span>${t.items.length} products</span>
     </button>`; };
@@ -5663,7 +5693,7 @@ function act(a, d) {
       ui.modal = null; S.view = 'task'; S.taskId = d.id; ui.viewStage = null; ui.later = null; S.tasks[d.id].isNew = false; ui.otp = ''; ui.otpErr = false; ui.cash = ''; break;
     case 'modal': ui.modal = { type: d.type, id: d.id || S.taskId, item: d.item, reason: '', note: '' }; break;
     case 'past': ui.modal = { type: 'past', id: d.id }; break;
-    case 'hairOpen': if (t && stageOf(t) === 'trial') { ui.hair = t.id; HD.err = null; } break;
+    case 'hairOpen': if (HAIR_ON && t && stageOf(t) === 'trial') { ui.hair = t.id; HD.err = null; } break;
     case 'hairClose': if (HD.live) { hdStop(true); break; } ui.hair = null; HD.err = null; if (HD.audio) HD.audio.pause(); break;   /* back while recording keeps the note and shows it */
     case 'hairRec': hdRecord(false); break;
     case 'hairSample': hdRecord(true); break;
@@ -6763,10 +6793,6 @@ if (BOARD) {
       ['6a · Final basket · Paid', J('basket', ['scroll', '.paidtag', 'center']), 'Final basket: the paid product is listed with its price and the Paid tag'],
       ['6d · Handover photo · Paid', J('close', ['scroll', '.paidtag', 'center']), 'Handover: the paid product carries the Paid tag in the hand-over list'],
     ] },
-    { id: 'T', title: 'Hair details', sub: 'Opens from Beauty trial: four topics to talk about, then one voice note', screens: [
-      ['Hair details · before recording', J('trial', ['act', 'hairOpen']), 'Tap the mic to record in one go · tap a topic to note it down'],
-      ['Hair details · topic open', J('trial', ['act', 'hairOpen'], ['act', 'hairTopic', { v: 'type' }]), 'Choose one, or all that apply for concerns'],
-    ] },
     { id: 'H', title: 'Payment', sub: 'How the customer pays', screens: [
       ['6a · Final basket', J('basket')],
       ['6b · Sent to her app', J('sent')],
@@ -6857,7 +6883,7 @@ if (BOARD) {
   phone.insertAdjacentHTML('beforeend', `
     <button class="sbtn" id="sBtn" aria-label="Open a screen" aria-expanded="false" aria-controls="sPick">S</button>
     <div class="spick" id="sPick" role="listbox" aria-label="Screens">
-      <div class="sphead"><div style="flex:1"><b>Demo screens</b><p id="sCount"></p></div><button id="sReset">Reset demo</button></div>
+      <div class="sphead"><div style="flex:1"><b>New appointment</b><p id="sCount"></p></div><button id="sReset">Reset demo</button></div>
       <input hidden class="spq" id="sQ" type="search" placeholder="Search a screen or what it shows" aria-label="Search screens"><div class="splist" id="sList"></div>
     </div>`);
 
@@ -6989,14 +7015,13 @@ if (BOARD) {
 
   const total = F.reduce((n, f) => n + f.screens.length, 0);
   /* the two options on the S screen: each key points at a screen in FLOWS */
-  const S_OPTS = [   /* the third one is a shortcut to the new Hair details screen */
+  const S_OPTS = [
     ['K:0', 'clock', 'Instant appointment view', 'Full popup with a countdown and Acknowledge'],
     ['R:0', 'bell', 'Normal notification flow', 'Notification drops in from the top with a tick'],
-    ['T:0', 'mic', 'Hair details screen', 'Talk about hair and record a voice note'],
   ];
   function draw() {
     list.innerHTML = S_OPTS.map(([k, i, t, s]) => `<button class="sopt" role="option" aria-selected="${cur === k}" data-go="${k}"><span class="soi">${ic(i)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${ic('chev', 's')}</button>`).join('');
-    document.getElementById('sCount').textContent = 'Choose what to open';
+    document.getElementById('sCount').textContent = 'Choose how it reaches the advisor';
   }
   /* full list of every screen, kept but not shown */
   function drawAll() {
