@@ -1799,8 +1799,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .lnctl{display:flex;align-items:center;justify-content:center;gap:16px;padding:4px 0}
 .lnctl .arr{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}.lnctl .arr[disabled]{opacity:.25}
 .lnctl .dots{display:flex;gap:6px;align-items:center}.lnctl .dots i{display:block;height:6px;width:6px;border-radius:3px;background:#d6cfc4}.lnctl .dots i.on{width:22px;background:var(--primary)}
-.lnask{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 16px;background:#fff;border:1px solid var(--line);border-radius:16px;font-weight:600}
-.lnask span{display:flex;align-items:center;gap:10px}
 .lnsegrow{display:flex;align-items:center;gap:10px}.lnsegs{flex:1;display:flex;gap:5px}.lnsegs i{flex:1;height:4px;border-radius:2px;background:rgba(0,0,0,.1)}.lnsegs i.on{background:var(--primary)}
 .lnsegrow .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.75);color:var(--primary);white-space:nowrap}
 .lnbig{display:flex;flex-direction:column;gap:14px;padding:6px 2px 4px}
@@ -2035,12 +2033,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .upxs .upx-arr{background:#fff;color:var(--primary);width:32px;height:32px;flex:none}
 /* 29 Dec (person's image): next appointment card = light pink with deep maroon text, both sizes */
 .upx{background:#fed9e2;color:#6f012a;box-shadow:0 5px 16px rgba(133,0,57,.13)}.upx.t-y{--ux:#850039}.upx.t-g{--ux:#2f8f5b}.upx.t-r{--ux:#d93025}
-.upx .upx-lab{color:#6f012a}.upx .upx-inst{color:#a3123f}.upx .upx-arr{background:#fff;color:#930b3f}
+.upx .upx-lab{color:#6f012a}.upx .upx-inst{color:#a3123f}.upx .upx-arr{background:#fff;color:#850039}.upx .upx-arr svg{stroke-width:2.4}
 .upx .upx-pill{background:transparent;border:1.5px solid #aa2e5e;color:#6f012a}.upx .upx-pill b,.upx .upxs-n,.upx .upxs-s{color:#6f012a}
 .upx .upx-rep{display:inline-flex;align-items:center;gap:5px;background:#7b022f;color:#fff;font-weight:700}.upx .upx-rep svg{width:12px;height:12px;stroke-width:2.6}.upxs .upx-rep{gap:3px}.upxs .upx-rep svg{width:9px;height:9px}
 .upx .upx-day{background:#fff;color:#7b022f}.upx:not(.upxs) .upx-rep{margin-left:auto;padding:4px 11px 4px 9px;font-size:11.5px}
+/* 30 Dec (person chose option B): thin outline direction button, pink place icons */
+.lxc .lxg{background:#fff;color:#850039;border:1.5px solid #e3b9c7;box-shadow:none}
 .ongfloat+.nav{border-top:0}
-.ongfloat{background:radial-gradient(ellipse 62% 150% at 100% 0%,rgba(208,42,100,.72) 0%,rgba(208,42,100,0) 100%),linear-gradient(180deg,#9b0643 0%,#89043a 50%,#790132 100%);box-shadow:0 6px 18px rgba(133,0,57,.28);padding:11px 14px;gap:16px}.ongfloat .ongic{width:42px;height:42px;background:#bb386d;color:#fff}.ongfloat .ongic svg{width:20px;height:20px}.ongfloat .onggo{width:33px;height:33px;color:#850039}.ongfloat .onggo svg{stroke-width:2.4}.ongfloat .ongl{color:#fff;font-size:13px}.ongfloat b{font-size:17px;font-weight:700} /* 29 Dec: ongoing = bright maroon with a pink glow at the top right (person's final choice) */
+.ongfloat{background:radial-gradient(ellipse 62% 150% at 100% 0%,rgba(208,42,100,.72) 0%,rgba(208,42,100,0) 100%),linear-gradient(180deg,#9b0643 0%,#89043a 50%,#790132 100%);box-shadow:0 6px 18px rgba(133,0,57,.28);padding:11px 14px;gap:16px}.ongfloat .ongic{width:42px;height:42px;background:transparent;border:1.5px solid rgba(255,214,226,.75);color:#fff}.ongfloat .ongic svg{width:20px;height:20px}.ongfloat .onggo{width:33px;height:33px;color:#850039}.ongfloat .onggo svg{stroke-width:2.4}.ongfloat .ongl{color:#fff;font-size:13px}.ongfloat b{font-size:17px;font-weight:700} /* 29 Dec: ongoing = bright maroon with a pink glow at the top right (person's final choice) */
 .supfab.og{bottom:152px}
 
 /* ===== Mobile build: S button + screen picker (replaces the desktop flow board and the jump bar) ===== */
@@ -3538,12 +3538,12 @@ function homeView() {
       <div class="upx-lab">${nxt.instant ? 'Instant' : 'Next'} appointment ${tm.up ? 'late by' : 'starts in'}${REPEAT_ON && nxt.history.length ? `<span class="upx-rep">${ic('refresh', 's')}Repeat</span>` : ''}</div>
       <div class="upxs-w">${tm.up ? `<div class="upx-cd" data-elapsed="${tm.ts}">--:--</div>` : `<div class="upx-cd" data-countdown="${tm.ts}" data-zero="0:00:00">--:--:--</div>`}
         ${who}
-        <span class="upx-arr" aria-hidden="true">${ic('arrow', 's')}</span></div>
+        <span class="upx-arr" aria-hidden="true">${ic('chev', 's')}</span></div>
     </div>`;
     return `
     <div class="upx tap t-${tm.tone}" data-act="open" data-id="${nxt.id}">
       ${nxt.instant ? `<div class="upx-inst top">${ic('bell', 's')} INSTANT APPOINTMENT</div>` : ''}<div class="upx-lab">${esc(tm.tone === 'y' ? 'Next appointment starts in' : (tm.hshort || tm.short))}${REPEAT_ON && nxt.history.length ? `<span class="upx-rep">${ic('refresh', 's')}Repeat</span>` : ''}</div>
-      <div class="upx-row">${tm.up ? `<div class="upx-cd" data-elapsed="${tm.ts}">--:--</div>` : `<div class="upx-cd" data-countdown="${tm.ts}" data-zero="0:00:00">--:--:--</div>`}<span class="upx-arr" aria-hidden="true">${ic('arrow', 's')}</span></div>
+      <div class="upx-row">${tm.up ? `<div class="upx-cd" data-elapsed="${tm.ts}">--:--</div>` : `<div class="upx-cd" data-countdown="${tm.ts}" data-zero="0:00:00">--:--:--</div>`}<span class="upx-arr" aria-hidden="true">${ic('chev', 's')}</span></div>
       ${who}
     </div>`; })() : `<div class="timer"><div><div class="label">Upcoming appointment</div><div class="count" style="font-size:16px">No upcoming visits</div></div></div>`;
 
@@ -5010,7 +5010,7 @@ function lnFields(sku) {
     if (!L) { T[0].unshift(['What it is', 'p', kb.what]); T[2].push(['Who it suits', 'p', kb.suits]); }
     if (kb.demo) T[3].push(['Demo it in the trial', 'p', kb.demo]);
   }
-  return T.map(f => f.length ? f : [['Notes', 'p', 'No written notes for this topic yet. Tap Learn more about this to ask about it.']]);
+  return T.map(f => f.length ? f : [['Notes', 'p', 'No written notes for this topic yet. Ask your team lead about it.']]);
 }
 const lnRead = sku => { ui.lnRead = ui.lnRead || {}; return (ui.lnRead[sku] = ui.lnRead[sku] || [false, false, false, false]); };
 const lnReadN = sku => lnRead(sku).filter(Boolean).length;
@@ -5025,16 +5025,6 @@ function lnCard(sku, ti, tab) {
     <button class="lnlisten${on ? ' on' : ''}" data-act="lnListen" data-v="${ti}">${ic(on ? 'x' : 'speaker', 's')}<span>${on ? 'Stop' : 'Listen'}</span></button></div>`;
 }
 const lnTab = sku => { const p = SKU[sku]; return p.brand + ' ' + p.name; };
-function lnAnswer(sku, q) {
-  const STOP = new Set('the a an is it its this that does do can for of to in on with and or she her be are what how which who about any use used product'.split(' '));
-  const words = s => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
-  const qw = words(q); let best = null;
-  const pool = []; lnFields(sku).forEach((F, ti) => F.forEach(([l, type, v]) => { if (Array.isArray(v)) v.forEach(([a, b]) => pool.push([a, b, l])); else pool.push([l, v, LN_TOPICS[ti][0]]); }));
-  const kb = kbOf(sku); if (kb) (kb.qa || []).forEach(([a, b]) => pool.push([a, b, 'FAQ']));
-  pool.forEach(([l, text, src]) => { const hl = words(l), hay = words(text); let sc = 0; qw.forEach(w => { const hit = x => x.startsWith(w) || w.startsWith(x); if (hl.some(hit)) sc += 2; else if (hay.some(hit)) sc++; }); if (!best || sc > best.sc) best = { sc, l, text, src }; });
-  if (!best || best.sc < 1) return { a: "I couldn't find that in this product's details. Check with your team lead before answering her.", src: '' };
-  return { a: best.text, src: best.l + ' · ' + best.src };
-}
 function learnV2(m) {
   const O = learnOrders(), t = m.tid && S.tasks[m.tid];
   const scr = (title, sub, body, foot, tint) => `<div class="overlay lfull"><div class="lscreen ln${tint ? ' lntint' : ''}" ${tint ? `style="--page:${tint}"` : ''}>
@@ -5059,23 +5049,15 @@ function learnV2(m) {
     return scr('Flash cards', esc(tab), `${segs(ci)}<div class="lnflash">${face}</div>`,
       `<button class="btn ghost lnsq" data-act="lnPrev" ${ci === 0 ? 'disabled' : ''} aria-label="Previous card">${ic('back')}</button><button class="btn" data-act="lnNext">${lbl}${ic('chev', 's')}</button>`, LN_PAL[ci]);
   }
-  if (m.view === 'ask') {
-    const log = (ui.lnAsk || {})[sku] || [];
-    const body = log.length ? log.map(x => `<div class="aq">${esc(x.q)}</div><div class="aa"><span class="aav">${ic('sparkle', 's')}</span><div><p>${esc(x.a)}</p>${x.src ? `<small>${esc(x.src)}</small>` : ''}</div></div>`).join('')
-      : `<div class="aempty">${thumb(sku, true)}<b>What would you like to know?</b><span>About the ${esc(tab)}</span></div>`;
-    return scr(esc(tab), 'Learn more about this', `<div class="lnchat">${body}</div>`,
-      `<div class="askrow"><input id="lnq" type="text" placeholder="Ask a question" autocomplete="off" aria-label="Your question"><button type="button" data-act="lnAskSend" aria-label="Send">${ic('send', 's')}</button></div>`);
-  }
   const flash = m.mode === 'flash';
   const chips = lnItems(t).map((x, i) => `<button class="${i === pi ? 'on' : ''}" data-act="lnProd" data-v="${i}">${esc(lnTab(x.sku))}</button>`).join('');
   const tiles = LN_TOPICS.map(([tt, sub], i) => `<button class="lntile" style="background:${LN_PAL[i]}" data-act="lnTopic" data-v="${i}">
       <span class="r1"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="st${lnRead(sku)[i] ? ' done' : ''}">${lnRead(sku)[i] ? ic('check', 's') + 'Read' : flash ? ic('cards', 's') + '1 flash card' : '1 card'}${ic('chev', 's')}</span></span>
       <span class="tt">${esc(tt)}</span><span class="ts">${esc(sub)}</span></button>`).join('');
-  return scr(`Learn · ${pi + 1} of ${n}`, `Appointment ${k || 1} · ${first} · ${fmtT(t.apptAt)} · ${lnReadN(sku)}/4 read`, `
+  return scr(`Learn · ${pi + 1} of ${n}`, `${first} · ${fmtT(t.apptAt)} · ${lnReadN(sku)}/4 read`, `
     <div class="lnchips">${chips}</div>
     ${tiles}
-    <div class="lnctl"><button class="arr" data-act="lnProd" data-v="${pi - 1}" ${pi === 0 ? 'disabled' : ''} aria-label="Previous product">${ic('back')}</button><span class="dots">${lnItems(t).map((_, i) => `<i class="${i === pi ? 'on' : ''}"></i>`).join('')}</span><button class="arr" data-act="lnProd" data-v="${pi + 1}" ${pi === n - 1 ? 'disabled' : ''} aria-label="Next product">${ic('chev')}</button></div>
-    <button class="lnask" data-act="lnAsk"><span>${ic('sparkle', 's')}Learn more about this</span>${ic('chev', 's')}</button>`);
+    <div class="lnctl"><button class="arr" data-act="lnProd" data-v="${pi - 1}" ${pi === 0 ? 'disabled' : ''} aria-label="Previous product">${ic('back')}</button><span class="dots">${lnItems(t).map((_, i) => `<i class="${i === pi ? 'on' : ''}"></i>`).join('')}</span><button class="arr" data-act="lnProd" data-v="${pi + 1}" ${pi === n - 1 ? 'disabled' : ''} aria-label="Next product">${ic('chev')}</button></div>`);
 }
 function lnStop() { try { speechSynthesis.cancel(); } catch (e) {} ui.lnSpeak = null; }
 
@@ -5093,7 +5075,7 @@ function learnSheet(m) {
   if (m.step === 'orders' || !t) return screen('Learn about your appointment', 'Pick an appointment to explore its products', `<div class="lbody">${O.length ? O.map((x, i) => `<button class="lord" data-act="learnOrder" data-id="${x.id}"><span class="lordn">Appointment ${i + 1}</span><span class="grow"><b>${esc(x.customer.name.split(' ')[0])}${x.instant ? ' · Instant' : ''}</b><span class="xs">${fmtT(x.apptAt)} – ${fmtT(x.apptEnd)} · ${x.items.length} products</span></span>${ic('chev', 's')}</button>`).join('') : `<div class="empty">${ic('box')}No upcoming appointments today</div>`}${AIROW}</div>`);
   if (m.layout === 'topics') return learnTopicsView(m, t, k);
   const n = lnItems(t).length, PAL = ['#f4e4ea', '#f3f1e5', '#e8e6ee', '#f6ebd0', '#eaeaea', '#e3eee6'];
-  const cardsOf = sku => { const kb = kbOf(sku); if (!kb) return [{ tag: 'Notes', q: 'No written notes yet', a: 'There are no written notes for this product yet. Tap Learn more about this to ask about it.' }];
+  const cardsOf = sku => { const kb = kbOf(sku); if (!kb) return [{ tag: 'Notes', q: 'No written notes yet', a: 'There are no written notes for this product yet. Ask your team lead about it.' }];
     return kb.qa.map(([q, a]) => ({ tag: 'FAQ', q, a })).concat([{ tag: 'About', q: 'What is this product?', a: kb.what }, { tag: 'Who it suits', q: 'Who is it for?', a: kb.suits }, { tag: 'Demo', q: 'How do I show it to her?', a: kb.demo }]); };
   const flash = m.mode === 'flash', nn = j => String(j + 1).padStart(2, '0');
   const secStack = (i, L) => `<div class="lmode" role="tablist" aria-label="How to learn"><button type="button" role="tab" class="lmb${flash ? '' : ' on'}" data-mode="read">${ic('book', 's')}<span>Notes</span></button><button type="button" role="tab" class="lmb${flash ? ' on' : ''}" data-mode="flash">${ic('cards', 's')}<span>Flash cards</span></button></div>
@@ -5112,8 +5094,7 @@ function learnSheet(m) {
       <p class="lsub">${esc(p.variant)} · ${money(p.price)}</p>
       <div class="lstack">${cards.map((c, j) => `<div role="button" tabindex="0" class="lfq${m.open && m.open.p === i && m.open.q === j ? ' open' : ''}" style="background:${PAL[j % PAL.length]};z-index:${j + 1}" data-p="${i}" data-q="${j}"><span class="lfqtag">${esc(c.tag)}</span><span class="lfqq">${esc(c.q)}</span><span class="lfqa"><span class="lfqin"><span class="lfqtxt">${esc(c.a)}</span><button type="button" class="lfqlisten" data-key="${i}-${j}">${ic('speaker', 's')}<span>Listen</span></button></span></span></div>`).join('')}</div>
     </section>`; }).join('');
-  const ctl = `<div class="lctl"><button class="lsa" id="lprev" aria-label="Previous product">${ic('back')}</button><div class="lsd">${lnItems(t).map((_, j) => `<button class="lsdot" data-i="${j}" aria-label="Product ${j + 1}"></button>`).join('')}</div><button class="lsa" id="lnext" aria-label="Next product">${ic('chev')}</button></div>
-    <button class="lask" data-act="learnAsk">${ic('sparkle', 's')}<span>Learn more about this</span>${ic('chev', 's')}</button>`;
+  const ctl = `<div class="lctl"><button class="lsa" id="lprev" aria-label="Previous product">${ic('back')}</button><div class="lsd">${lnItems(t).map((_, j) => `<button class="lsdot" data-i="${j}" aria-label="Product ${j + 1}"></button>`).join('')}</div><button class="lsa" id="lnext" aria-label="Next product">${ic('chev')}</button></div>`;
   const cur0 = Math.min(m.i || 0, n - 1);
   const chips = lnItems(t).map((it, j) => { const p = SKU[it.sku]; return `<button class="lchip ${j === cur0 ? 'on' : ''}" data-i="${j}"><b>${esc(p.brand)}</b> ${esc(p.name)}</button>`; }).join('');
   const inner = `<main class="lmain lstmain"><div class="lhd"><button class="lback" data-act="learnBack" aria-label="Back">${ic('back')}</button><span class="lcnt" id="lcnt" data-k="${k}">Appointment ${k} · Product ${cur0 + 1} of ${n}</span>${m.sheet ? `<button class="lfs" data-act="learnFull" aria-label="${m.full ? 'Exit full screen' : 'Full screen'}">${ic(m.full ? 'shrink' : 'expand')}</button>` : ''}${sosBtn(false)}</div><div class="lchips" id="lchips">${chips}</div><div id="lcar" class="lvs${flash ? ' lmfl' : ''}"><div class="ltrack">${pages}</div></div><div class="lfade"></div>${ctl}${learnDeckHTML(m, t)}</main>`;
@@ -5130,7 +5111,7 @@ function learnTopicsView(m, t, k) {
   const n = lnItems(t).length, i = Math.min(m.i || 0, n - 1), sku = lnItems(t)[i].sku, p = SKU[sku], L = learnOf(sku);
   const done = L ? LSEC.filter((_, s2) => learnSeenN(sku, s2) === 4).length : 0, pct = Math.round(done / LSEC.length * 100);
   const strip = lnItems(t).map((it, j) => { const q = SKU[it.sku]; return `<button class="ltp${j === i ? ' on' : ''}" data-act="learnTProd" data-v="${j}">${thumb(it.sku)}<span>${esc(q.name)}</span></button>`; }).join('');
-  const secs = !L ? `<p class="lnone">No learning notes for this product yet. Tap Learn more about this to ask about it.</p>` : LSEC.map(([title, qs], s2) => {
+  const secs = !L ? `<p class="lnone">No learning notes for this product yet. Ask your team lead about it.</p>` : LSEC.map(([title, qs], s2) => {
     const op = m.tsec === s2, seen = learnSeenN(sku, s2), fin = seen === qs.length;
     return `<div class="ltsec${op ? ' open' : ''}${fin ? ' done' : ''}">
       <button class="ltsh" data-act="learnTSec" data-v="${s2}" aria-expanded="${op}"><span class="ltn">${fin ? ic('check', 's') : String(s2 + 1).padStart(2, '0')}</span><span class="grow"><b>${esc(title)}</b><span class="xs">${qs.length} questions${seen && !fin ? ` · ${seen} read` : fin ? ' · done' : ''}</span></span>${ic('chev', 's')}</button>
@@ -5145,7 +5126,6 @@ function learnTopicsView(m, t, k) {
       <div class="lthd"><div class="lthtop"><div class="grow"><h2>${esc(p.name)}</h2><div class="xs muted">${esc(p.brand)} · ${esc(p.cat)} · ${esc(p.variant)}</div></div><span class="ltag${done === LSEC.length ? ' fin' : ''}">${done === LSEC.length ? 'Learnt' : 'Learning'}</span></div>
         <div class="ltms"><span class="ltring${done === LSEC.length ? ' fin' : ''}" style="--p:${pct}"><b>${pct}%</b></span><span class="grow"><b>Learning progress</b><span class="xs muted">${done} of ${LSEC.length} topics explored</span></span></div></div>
       <div class="ltsecs">${secs}</div>
-      <button class="lask ltask" data-act="learnAsk">${ic('sparkle', 's')}<span>Learn more about this</span>${ic('chev', 's')}</button>
     </div>
     ${learnDeckHTML(m, t)}
   </div></div>`;
@@ -5851,7 +5831,10 @@ function act(a, d) {
     case 'kbPick': ui.modal = { type: 'kb', tid: ui.modal && ui.modal.tid, sku: d.sku || '', free: false, asked: [], msgs: [] }; ui.kbDraft = ''; break;
     case 'kbFree': ui.modal = { type: 'kb', tid: ui.modal && ui.modal.tid, sku: '', free: true, asked: [], msgs: [] }; ui.kbDraft = ''; break;
     case 'flash': ui.modal = { type: 'flash', sku: d.sku }; break;
-    case 'learnOpen': lnStop(); ui.modal = { type: 'learn', view: 'orders', from: 'book', p: 0, mode: 'notes' }; break;
+    case 'learnOpen': lnStop();
+      /* 30 Dec (person): inside an order, the book icon opens that order's own products; Back returns to the same step */
+      if (S.view === 'task' && t) { ui.modal = { type: 'learn', view: 'product', tid: t.id, p: 0, mode: 'notes', from: 'order' }; break; }
+      ui.modal = { type: 'learn', view: 'orders', from: 'book', p: 0, mode: 'notes' }; break;
     case 'learnOrder': { const m0 = ui.modal || {}; ui.modal = { type: 'learn', view: 'product', tid: d.id, p: 0, mode: 'notes', from: m0.from || 'book' }; break; }
     case 'learnTProd': { const m = ui.modal; m.i = Number(d.v); m.tsec = null; m.tq = null; ui.ltScroll = 0; break; }
     case 'learnTSec': { const m = ui.modal, v = Number(d.v); m.tsec = m.tsec === v ? null : v; m.tq = null; break; }
@@ -5868,7 +5851,6 @@ function act(a, d) {
     case 'learnCardClose': ui.modal = Object.assign({}, ui.modal, { open: null }); break;
     case 'learnFull': ui.modal = Object.assign({}, ui.modal, { full: !ui.modal.full }); break;
     case 'learnBack': { const m = ui.modal; if (m.deck) { m.deck = null; break; } if (m.from === 'order') { ui.modal = null; break; } if (m.step === 'cards' || m.step === 'products') ui.modal = Object.assign({}, m, { step: 'orders', sheet: m.from === 'book', layout: null }); else ui.modal = null; break; }
-    case 'learnAsk': { const m = ui.modal, t = S.tasks[m.tid]; if (!t) break; const pi = d.p !== undefined ? Number(d.p) : (m.i || 0), sku = lnItems(t)[Math.min(pi, lnItems(t).length - 1)].sku; ui.learnBack = { tid: t.id, i: pi, sheet: !!m.sheet, full: !!m.full, open: m.open || null }; ui.modal = { type: 'kb', sku, tid: t.id, asked: [], msgs: [] }; ui.kbDraft = ''; if (ui.sample === undefined) getCap('sample').then(v => { ui.sample = v; if (ui.modal && ui.modal.type === 'kb' && v === null) render(); }); break; }
     case 'flashListen': speakFlash(d.sku); break;
     case 'flashAsk': stopSpeak(); ui.learnBack = null; ui.modal = { type: 'kb', sku: d.sku, asked: [], msgs: [] }; ui.kbDraft = ''; if (ui.sample === undefined) getCap('sample').then(v => { ui.sample = v; if (ui.modal && ui.modal.type === 'kb' && v === null) render(); }); break;
     case 'kbSend': { const q = (ui.kbDraft || '').trim(); if (!q || ui.kbBusy || ui.sample === null) break; ui.kbDraft = ''; kbAskAI(q); break; }
@@ -5881,7 +5863,7 @@ function act(a, d) {
     case 'jobDay': ui.jobDay = Number(d.v) === 1 ? 1 : 0; break;
     case 'homeLearnDay': ui.homeLearnDay = Number(d.v) === 1 ? 1 : 0; break;
     case 'learnFromTask': lnStop(); ui.modal = { type: 'learn', view: 'flash', fc: 0, tid: d.id || S.taskId || ui.demoId, p: Number(d.v) || 0, mode: 'flash', from: 'task' }; break;
-    case 'lnBack': { lnStop(); const m = ui.modal; if (!m) break; if (m.view === 'flash' && m.from === 'task') { ui.modal = null; break; } if (['topic', 'flash', 'ask'].includes(m.view)) { m.view = 'product'; m.flip = false; break; } if (m.view === 'product' && m.from === 'book') { m.view = 'orders'; break; } ui.modal = null; break; }
+    case 'lnBack': { lnStop(); const m = ui.modal; if (!m) break; if (m.view === 'flash' && m.from === 'task') { ui.modal = null; break; } if (['topic', 'flash'].includes(m.view)) { m.view = 'product'; m.flip = false; break; } if (m.view === 'product' && m.from === 'book') { m.view = 'orders'; break; } ui.modal = null; break; }
     case 'lnProd': { lnStop(); const m = ui.modal, t = S.tasks[m.tid], v = Number(d.v); if (t && v >= 0 && v < lnItems(t).length) Object.assign(m, { p: v, view: 'product', flip: false }); break; }
     case 'lnMode': ui.modal.mode = d.v === 'flash' ? 'flash' : 'notes'; break;
     case 'lnTopic': { const m = ui.modal, t = S.tasks[m.tid], v = Number(d.v); if (m.mode === 'flash') Object.assign(m, { view: 'flash', fc: v, flip: false }); else { Object.assign(m, { view: 'topic', topic: v }); lnRead(lnItems(t)[m.p || 0].sku)[v] = true; } break; }
@@ -5891,8 +5873,6 @@ function act(a, d) {
       else if ((m.p || 0) < n - 1) Object.assign(m, m.from === 'task' && k === 'fc' ? { p: (m.p || 0) + 1, fc: 0, view: 'flash' } : { p: (m.p || 0) + 1, view: 'product', flip: false });
       else if (m.from === 'book') Object.assign(m, { view: 'orders' }); else ui.modal = null; break; }
     case 'lnPrev': { lnStop(); const m = ui.modal, k = m.view === 'flash' ? 'fc' : 'topic'; if ((m[k] || 0) > 0) { m[k]--; m.flip = k === 'fc'; } break; }
-    case 'lnAsk': lnStop(); ui.modal.view = 'ask'; break;
-    case 'lnAskSend': { const m = ui.modal, t = S.tasks[m.tid], el = document.getElementById('lnq'), q = ((d.q !== undefined ? d.q : el && el.value) || '').trim(); if (!q || !t) break; const sku = lnItems(t)[m.p || 0].sku; ui.lnAsk = ui.lnAsk || {}; (ui.lnAsk[sku] = ui.lnAsk[sku] || []).push(Object.assign({ q }, lnAnswer(sku, q))); break; }
     case 'lnListen': { const m = ui.modal, t = S.tasks[m.tid], sku = lnItems(t)[m.p || 0].sku, key = sku + ':' + d.v; if (ui.lnSpeak === key) { lnStop(); break; }
       try { const ti = Number(d.v), txt = [LN_TOPICS[ti][0]].concat(lnFields(sku)[ti].map(([l, ty, v]) => l + '. ' + (Array.isArray(v) ? v.map(x => x.join(', ')).join('. ') : v))).join('. ');
         speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.onend = () => { ui.lnSpeak = null; render(); }; speechSynthesis.speak(u); ui.lnSpeak = key; } catch (e) { ui.lnSpeak = null; } break; }
@@ -6952,17 +6932,15 @@ if (BOARD) {
       ['Emergency · countdown', T('home', ['act', 'sosStart']), 'Emergency is the red pill at the top of every appointment journey screen · sends in 5 seconds unless she cancels'],
       ['Emergency · sent', T('home', ['act', 'sosStart'], ['act', 'sosSend']), 'Safety team alerted · La&Li helpline, Call 112, Emergency contact'],
     ] },
-    { id: 'N', title: 'Learn about your appointment', sub: 'Appointment → product page → 4 topic cards (Product Overview, Benefits & Ingredients, Customer Suitability, Usage & Application) → flash cards → Learn more about this. Opens from the book button, Home or a product on Task details', screens: [
+    { id: 'N', title: 'Learn about your appointment', sub: 'Appointment → product page → 4 topic cards (Product Overview, Benefits & Ingredients, Customer Suitability, Usage & Application) → flash cards. Opens from the book button (inside an order it opens that order), Home or a product on Task details', screens: [
       ['Home · tap the book button', T('home'), 'Book button, bottom right'],
       ['1 · Appointment', T('home', ['act', 'learnOpen', { v: 'sheet' }]), 'Today\'s appointments · tap one to learn its products'],
-      ['2 · Product page', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }]), 'Product tabs, the 4 topic tiles and Learn more about this'],
+      ['2 · Product page', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }]), 'Product tabs and the 4 topic tiles'],
       ['3 · Product Overview', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnTopic', { v: 0 }]), 'One full-colour card · Listen reads it out'],
       ['4 · Benefits & Ingredients', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnTopic', { v: 1 }])],
       ['5 · Customer Suitability', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnTopic', { v: 2 }])],
       ['6 · Usage & Application', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnTopic', { v: 3 }]), 'Last topic · Next product moves on'],
       ['7 · Flash card', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnMode', { v: 'flash' }], ['act', 'lnTopic', { v: 0 }]), 'Shows the card straight away · Next card'],
-      ['8 · Learn more about this', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnAsk']), 'Answers only from this product\'s details'],
-      ['Learn more · asked a question', T('home', ['act', 'learnOpen', { v: 'sheet' }], ['act', 'learnOrder', { id: 'WG-1045' }], ['act', 'lnAsk'], ['act', 'lnAskSend', { q: 'Who should avoid it?' }])],
       ['From Home · tap an appointment', T('home', ['act', 'learnHome', { id: 'WG-1045', n: 2 }]), 'Opens the product page · back returns to Home'],
     ] },
     { id: 'P', title: 'Session feedback', sub: 'Asked after the inventory is submitted · optional', screens: [
