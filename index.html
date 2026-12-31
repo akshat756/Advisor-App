@@ -2237,6 +2237,16 @@ button,[data-act]{-webkit-touch-callout:none}
 /* shorter phones: tighten so the mic never leaves the screen */
 @container hd (max-height:845px){.hdic{width:50px;height:48px}.hdic svg{width:34px;height:34px}.hdh{font-size:28px;margin-top:9px}.hds{font-size:15px;margin-top:2px}.hdrule{margin:9px 0 14px 11px}.hdlist{gap:7px}.hdrow{padding:6px 14px 6px 10px}.hdt{width:48px;height:46px}.hdrec{padding-top:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.hdbtn{width:112px;height:112px}.hdbtn>span{width:92px;height:92px}.hdbtn svg{width:42px;height:42px}.hdrec h2{margin-top:9px;font-size:19px}.hdchip,.hdacts{margin-top:10px}}
 @container hd (max-height:690px){.hdic{display:none}.hdh{margin-top:0;font-size:25px}.hdbtn{width:92px;height:92px}.hdbtn>span{width:76px;height:76px}.hdbtn svg{width:34px;height:34px}.hdrec{border-radius:32px 32px 0 0}.hdchip{min-height:32px;font-size:13.5px}}
+/* 31 Dec: full-screen return approval */
+.apv{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;background:#fff;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.apvc{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 8px}
+.apvr{position:relative;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--accent2)}
+.apvr svg{width:46px;height:46px}.apvr i{position:absolute;inset:-10px;border-radius:50%;border:5px solid var(--accent2);border-top-color:var(--primary);animation:spin 1s linear infinite}
+.apvr.ok{background:#e4f2e9;color:#1f6b3d}
+.apvc h1{margin:34px 0 0;font-size:24px;font-weight:700;line-height:1.25;color:var(--ink)}
+.apvc p{margin:10px 0 0;max-width:300px;font-size:15px;line-height:1.5;color:var(--muted)}
+#app:has(.apv)~.sbtn,#app:has(.apv) .supfab,#app:has(.apv)~.supfab{display:none}
+@media (prefers-reduced-motion:reduce){.apvr i{animation-duration:3s}}
 /* nothing floats over the recorder */
 #app:has(.hd)~.sbtn{display:none}
 @media (prefers-reduced-motion:reduce){.hdchip.live::before{animation:none}}
@@ -2261,6 +2271,11 @@ button,[data-act]{-webkit-touch-callout:none}
 .shchip{display:flex;align-items:center;gap:7px;margin:3px 0 2px;font-size:14px;font-weight:400;line-height:1.3;color:#5f5254;text-align:left}
 .shchip i{flex:0 0 auto;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .shchip span{min-width:0}
+/* 31 Dec: Beauty trial product header = same formatting as Pick items; tags may run under the price so they stay on one line */
+.tcard .thead{gap:14px}.tcard .thead .grow{display:block}.tcard .thead .pkname,.tcard .thead .pkvar{display:block}
+.tcard .thead .tags{margin-right:-76px}.tcard .thead .tags:empty{display:none}
+/* same formatting on Final basket and Handover rows */
+.prow.pkfmt{gap:14px;align-items:flex-start;padding:14px 0}.prow.pkfmt .pkbrand{align-self:flex-start}.prow.pkfmt .tag{font-size:12.5px;padding:4px 9px}.tcard .thead .tags .tag{font-size:12.5px;padding:4px 9px}
 .tag.adp{background:var(--accent2);color:var(--primary);font-weight:700;gap:3px}.tag.adp svg{width:11px;height:11px;flex:none}
 .odcchips .tag.adp{align-self:center}
 
@@ -3085,12 +3100,12 @@ function seed() {
     notifs.push({ kind: 'pay', text: `Payment received · ${rs(sub - Math.round(sub * 0.10))} from ${t.customer.name}`, id: t.id, at: t.p.pay.at, read: true }); });
   Object.values(tasks).filter(t => t.p && t.p.retCheck && t.p.retCheck.status === 'approved').forEach(t => notifs.push({ kind: 'ret', text: `Return approved by ${WH.staff}`, id: t.id, at: t.p.retCheck.at, read: true }));
   notifs.sort((a, b) => b.at - a.at); notifs.slice(0, 2).forEach(n => { n.read = false; });
-  return { v: 23, notifs: notifs.slice(0, 14), onboarded: true, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
+  return { v: 24, notifs: notifs.slice(0, 14), onboarded: true, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
 }
 
 /* ---------- State ---------- */
 const noCash = s => { if (s) Object.values(s.tasks || {}).forEach(t => { if (t && t.p && t.p.link && t.p.link.status === 'cash') t.p.link = null; }); return s; };
-function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 23 && s.realDay === new Date(REAL_NOW()).toDateString() ? noCash(s) : null; } catch (e) { return null; } }
+function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 24 && s.realDay === new Date(REAL_NOW()).toDateString() ? noCash(s) : null; } catch (e) { return null; } }
 function save() { if (BOARD) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load() || seed(); CLOCK_OFF = S.clockOff || 0;
 if (S.tasks && !S.tasks['WG-1047']) { S.tasks['WG-1047'] = repeatOrder(); S.order.push('WG-1047'); }
@@ -4030,6 +4045,7 @@ function taskView(t) {
   const st = cur;
   const V = { details, pickup, qc, travel, arrival, verify, trial, basket, payment, close, return: returnView };
   const out = V[st](t);
+  if (out.full) return out.full;
   const body = out.body;
   const foot = out.foot;
   return `
@@ -4492,8 +4508,8 @@ function trial(t) {
       <div class="shbtns">${trialOpts(i.sku, grpOf(t, i)).map(([v, l]) => `<button class="shb ${v === 'buyq' ? 'buy' : v} ${(v === 'buyq' ? isBuyV(st[k]) : st[k] === v) ? 'on' : ''}" data-act="shade" data-sku="${i.sku}" data-k="${k}" data-v="${v}" ${(isBuyV(v) && noSealed) ? 'disabled' : ''}>${l}</button>`).join('')}</div></div>${canDecant(t, i) && isBuyV(st[k]) ? `<div class="pourrow">${[['decant', 'With pour'], ['buy', 'Without pour']].map(([v, l]) => `<button class="pob ${st[k] === v ? 'on' : ''}" data-act="pour" data-sku="${i.sku}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>` : ''}`).join('');
 
     return `<div class="card tcard ${ok ? 'cdone' : 'todo'}${q ? ' buying' : ''}" id="tr-${i.sku}">
-      <button class="thead" data-sku="${i.sku}" tabindex="-1" style="cursor:default">${thumb(i.sku, true)}
-        <span class="grow"><b class="tnm">${esc(s.name)}</b>${shChip(i.sku)}<span class="xs muted tsub">${esc([s.brand, s.sw ? sizeTxt(i.sku) : size].filter(Boolean).join(' · '))}</span>
+      <button class="thead" data-sku="${i.sku}" tabindex="-1" style="cursor:default"><div class="pkbrand">${esc(initials(s.brand))}</div>
+        <span class="grow"><b class="pkname">${esc(s.brand)} ${esc(s.name)}</b>${shChip(i.sku)}${sizeTxt(i.sku) ? `<span class="pkvar">${esc(sizeTxt(i.sku))}</span>` : ''}
           <span class="tags">${free ? '' : pourTag(i.sku)}${isUnpaid(t, i.sku) && !e.np ? unpTag() : ''}${e.np ? '<span class="tag">Not Buying</span>' : ''}${many ? `<span class="tag shades">${sh.length} shades</span>` : ''}${noSealed ? '<span class="tag bad">Sealed not available</span>' : ''}${i.extra ? '<span class="tag dark">Extra</span>' : ''}${paid ? '' : q && !free ? `<span class="tag ok">${ic('check', 's')} Buying ×${q}</span>` : ''}</span></span>
         <span class="vcol"><b class="small">${free ? 'Free' : money(s.price)}</b></span></button>
       ${i.swapFrom ? (() => { const o = SKU[i.swapFrom], on = (ui.swOpen || {})[i.sku]; return `<div class="swdd${on ? ' on' : ''}"><button class="swddh" data-act="swOpen" data-sku="${i.sku}" aria-expanded="${!!on}"><span class="pkswt">${ic('return', 's')} Swapped item</span><span class="grow"></span><span class="swddv">${on ? 'Hide' : 'Swapped by'}<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></span></button>${on ? `<div class="swddb">${thumb(i.swapFrom)}<div class="grow"><div class="xs muted">Original product</div><div class="small b">${esc(o.brand)} ${esc(o.name)}</div><div class="xs muted">${esc((o.variant || '').replace(/ – /g, ' · '))}</div></div></div>` : ''}</div>`; })() : ''}
@@ -4659,7 +4675,7 @@ function basket(t) {
     const size = (s.variant.match(/\d+(\.\d+)?\s?(ml|g)\b/) || [s.cat])[0];
     /* shade products: the shade she is buying is shown as a swatch + name, not buried in the variant text */
     const shade = many && buys.length ? shadePills(buys) : '';
-    return `<div class="prow">${thumb(i.sku)}<div class="grow"><div class="b small">${esc(s.brand)} ${esc(s.name)}</div>${shChip(i.sku)}<div class="xs muted">${[many && buys.length ? esc(size) : esc(sizeTxt(i.sku)), isFree(t, i.sku) ? '' : `${money(s.price)} each`].filter(Boolean).join(' · ')}</div>${shade}${isFree(t, i.sku) ? '<div class="bshades"><span class="bshade dcpill"><b>Freebie</b></span></div>' : ''}${isPaid(t, i.sku) ? `<div class="tags">${paidTag()}</div>` : ''}
+    return `<div class="prow pkfmt"><div class="pkbrand">${esc(initials(s.brand))}</div><div class="grow"><div class="pkname">${esc(s.brand)} ${esc(s.name)}</div>${shChip(i.sku)}<div class="pkvar">${[many && buys.length ? esc(size) : esc(sizeTxt(i.sku)), isFree(t, i.sku) ? '' : `${money(s.price)} each`].filter(Boolean).join(' · ')}</div>${shade}${isFree(t, i.sku) ? '<div class="bshades"><span class="bshade dcpill"><b>Freebie</b></span></div>' : ''}${isPaid(t, i.sku) ? `<div class="tags">${paidTag()}</div>` : ''}
       <div class="row mt" style="justify-content:flex-end"><b>${isFree(t, i.sku) ? money(0) : money(s.price * i.qty)}</b></div></div><b class="pqty">×${i.qty}</b></div>${decantRow(t, i.sku)}`;
   }).join('');
   const waiting = l ? `
@@ -4715,10 +4731,10 @@ function createOrderCard(t) {
 /* Decant: she gets a decant AND the full product; the decant line carries no price */
 const decantN = (t, sku) => { const it = t.items.find(x => x.sku === sku); if (!it || !t.p || !t.p.trial || !t.p.trial[sku]) return 0; const e = syncTrial(t, it); return Object.values(e.sh || {}).filter(v => v === 'decant').length; };
 const decantRow = (t, sku, hand) => { const n = decantN(t, sku); if (!n) return ''; const s = SKU[sku];
-  return `<div class="prow dcrow">${thumb(sku)}<div class="grow small"><div class="${hand ? '' : 'b '}small">${hand ? `<b>${esc(s.brand)}</b>` : esc(s.brand)} ${esc(s.name)}</div><div class="bshades${hand ? ' sm' : ''}"><span class="bshade dcpill"><b>With pour</b></span></div></div><b${hand ? '' : ' class="pqty"'}>×${n}</b></div>`; };
+  return `<div class="prow pkfmt dcrow"><div class="pkbrand">${esc(initials(s.brand))}</div><div class="grow"><div class="pkname">${esc(s.brand)} ${esc(s.name)}</div><div class="tags">${pourTag(sku)}</div></div><b${hand ? '' : ' class="pqty"'}>×${n}</b></div>`; };
 /* demo: amount already paid = the To buy products, paid when she booked (placeholder until defined) */
 const amtPaid = t => t.p.prepaid != null ? t.p.prepaid : Math.round(selected(t).filter(i => isPaid(t, i.sku)).reduce((a, i) => a + SKU[i.sku].price * i.qty, 0) * 0.9);
-const handoverRow = (sku, q, pills = '') => `<div class="prow">${thumb(sku)}<div class="grow small"><b>${esc(SKU[sku].brand)}</b> ${esc(SKU[sku].name)}${shChip(sku)}<div class="xs muted">${esc(sizeTxt(sku))}</div>${pills}${T() && isPaid(T(), sku) ? `<div class="tags">${paidTag()}</div>` : ''}</div><b>×${q}</b></div>`;
+const handoverRow = (sku, q, pills = '') => `<div class="prow pkfmt"><div class="pkbrand">${esc(initials(SKU[sku].brand))}</div><div class="grow"><div class="pkname">${esc(SKU[sku].brand)} ${esc(SKU[sku].name)}</div>${shChip(sku)}<div class="pkvar">${esc(sizeTxt(sku))}</div>${pills}${T() && isPaid(T(), sku) ? `<div class="tags">${paidTag()}</div>` : ''}</div><b>×${q}</b></div>`;
 function handoverCards(t, kind) {
   const ex = paidExtras(t), n = units(t) + ex.reduce((a, x) => a + x.n, 0);
   const hn = units(t) + selected(t).reduce((a, i) => a + decantN(t, i.sku), 0); /* products + decants */
@@ -4736,7 +4752,7 @@ function newOrderSheet(m) {
     <header class="topbar"><button class="iconbtn" data-act="${back || 'noClose'}" aria-label="Back">${ic('back')}</button><div class="tt"><div class="title">${title}</div><div class="sub">${subt}</div></div>${sosBtn(false)}</header>
     <main class="lmain">${body}</main><footer class="lfoot">${foot}</footer></div></div>`;
   const brow = ([sku, q]) => { const s_ = SKU[sku], S_ = shadesOf(sku), many = S_.list.length > 1, sh = S_.list[S_.ord] || S_.list[0], size = (s_.variant.match(/\d+(\.\d+)?\s?(ml|g)\b/) || [s_.cat])[0];
-    return `<div class="prow">${thumb(sku)}<div class="grow"><div class="b small">${esc(s_.brand)} ${esc(s_.name)}</div>${shChip(sku)}<div class="xs muted">${[many ? esc(size) : esc(sizeTxt(sku)), `${money(s_.price)} each`].filter(Boolean).join(' · ')}</div>
+    return `<div class="prow pkfmt"><div class="pkbrand">${esc(initials(s_.brand))}</div><div class="grow"><div class="pkname">${esc(s_.brand)} ${esc(s_.name)}</div>${shChip(sku)}<div class="pkvar">${[many ? esc(size) : esc(sizeTxt(sku)), `${money(s_.price)} each`].filter(Boolean).join(' · ')}</div>
       ${many ? `<div class="bshades"><span class="bshl">Shade</span><span class="bshade"><i style="background:${sh[1]}"></i><b>${esc(sh[0])}</b></span></div>` : ''}
       <div class="row mt" style="justify-content:flex-end"><b>${money(s_.price * q)}</b></div></div><b class="pqty">×${q}</b></div>`; };
   const basketBody = (lines, T_, mod) => `<div class="card"><div class="ct row sb"><span class="row" style="gap:8px">${ic('bag', 's')} Selected products · ${lines.reduce((a, [, q]) => a + q, 0)}</span>${mod ? `<button class="modbtn" data-act="noBackPick">${ic('edit', 's')} Modify</button>` : ''}</div>${lines.map(brow).join('')}</div>
@@ -4884,19 +4900,10 @@ function returnView0(t) {
       ${naList ? `<div class="glabel">Not picked up · not counted</div>${naList}` : ''}</div>`;
   };
 
-  if (t.status === 'return_review') return { body: `
-    <div class="card center" style="padding:24px 16px"><span class="spin lg" aria-hidden="true"></span>
-      <div class="b mt" style="font-size:16px">Waiting for verification</div>
-      <div class="small muted mt4">${WH.staff}, the dark store manager, is checking the ${rows.length} items you handed over.</div>
-      <div class="xs muted mt demo">Demo: verified in <b data-countdown="${rc.due}" data-fmt="s" data-zero="a moment">--</b></div>
-      <button class="btn ghost sm mt" data-act="demoMissing">${ic('alert', 's')} Demo: manager marks an item missing</button></div>
-    ${retOrderCard(t)}${list('Items handed over', false)}`, foot: `<button class="btn ghost" data-act="tab" data-v="home">${ic('home', 's')} Back to home</button>` };
-
-  if (t.status === 'completed') return { body: `
-    <div class="card center" style="padding:26px 16px"><div class="bigicon ok">${ic('check')}</div>
-      <div class="b mt" style="font-size:18px">Return approved</div>
-      <div class="small muted mt4">${WH.staff}, the dark store manager, has received all the items. This appointment is complete.</div></div>
-    ${retOrderCard(t)}`, foot: `<button class="btn" data-act="tab" data-v="home">${ic('home', 's')} Back to home</button>` };
+  /* 31 Dec: full-screen approval loader, only Back to home. It never turns into 'approved' while she is on it: the approval reaches her on Home */
+  const apv = (ring, h, sub) => ({ full: `<main class="apv"><div class="apvc" role="status">${ring}<h1>${h}</h1>${sub ? `<p>${sub}</p>` : ''}</div><button class="btn full" data-act="tab" data-v="home">${ic('home', 's')} Back to home</button></main>` });
+  if (t.status === 'return_review') return apv(`<div class="apvr"><i aria-hidden="true"></i>${ic('store')}</div>`, 'Inventory submitted', 'Approval is pending');
+  if (t.status === 'completed') return apv(`<div class="apvr ok">${ic('check')}</div>`, 'Return approved');
 
   if (t.status === 'return_missing') return { body: `
     <div class="banner bad">${ic('alert', 's')}<div><b>The dark store manager marked ${miss.length > 1 ? miss.length + ' items' : 'an item'} missing</b><br><span class="xs">Tap Comment on the highlighted item to tell them what happened.</span></div></div>
@@ -5627,7 +5634,8 @@ function autoEvents() {
       if (['basket', 'payment'].includes(t.p.stage)) t.p.stage = 'close';
     });
     const r = t.p.retCheck;
-    if (t.status === 'return_review' && r && r.status === 'review' && now >= r.due) {
+    if (t.status === 'return_review' && r && r.status === 'review' && now >= r.due && S.view === 'task' && S.taskId === t.id) r.due = now + DEMO_SECS * 1000; /* loader open: stay pending */
+    else if (t.status === 'return_review' && r && r.status === 'review' && now >= r.due) {
       r.status = 'approved'; r.at = now; t.p.returnedAt = now; t.status = 'completed'; changed = true;
       msg = `Return approved by ${WH.staff}`; notify('ret', `Return approved by ${WH.staff}`, t.id);
     }
@@ -6194,7 +6202,7 @@ function act(a, d) {
       if (!t.p.fbDone && !t.p.fbSkipped) t.p.fbPending = true;
       if (!t.completedAt) t.completedAt = Date.now();
       t.status = 'return_review'; t.p.retSubmittedAt = Date.now(); t.p.retCheck = { status: 'review', due: Date.now() + DEMO_SECS * 1000 };
-      toast('Handed over · waiting for verification'); if (S.lockRetId === t.id) promoteInstant(); break;
+      toast('Inventory submitted · approval is pending'); if (S.lockRetId === t.id) promoteInstant(); break;
     case 'demoJump': {
       const tk = S.tasks[d.id] || S.tasks[ui.demoId] || all().find(x => x.status === 'in_progress') || all().filter(x => x.status === 'accepted').sort((x, y) => x.apptAt - y.apptAt)[0];
       if (!tk) { toast('No visit to move'); break; }
