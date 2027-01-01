@@ -2237,6 +2237,22 @@ button,[data-act]{-webkit-touch-callout:none}
 /* shorter phones: tighten so the mic never leaves the screen */
 @container hd (max-height:845px){.hdic{width:50px;height:48px}.hdic svg{width:34px;height:34px}.hdh{font-size:28px;margin-top:9px}.hds{font-size:15px;margin-top:2px}.hdrule{margin:9px 0 14px 11px}.hdlist{gap:7px}.hdrow{padding:6px 14px 6px 10px}.hdt{width:48px;height:46px}.hdrec{padding-top:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.hdbtn{width:112px;height:112px}.hdbtn>span{width:92px;height:92px}.hdbtn svg{width:42px;height:42px}.hdrec h2{margin-top:9px;font-size:19px}.hdchip,.hdacts{margin-top:10px}}
 @container hd (max-height:690px){.hdic{display:none}.hdh{margin-top:0;font-size:25px}.hdbtn{width:92px;height:92px}.hdbtn>span{width:76px;height:76px}.hdbtn svg{width:34px;height:34px}.hdrec{border-radius:32px 32px 0 0}.hdchip{min-height:32px;font-size:13.5px}}
+/* 1 Jan: Home = full-width white sections separated by a thick light grey strip (person's reference image); colours unchanged */
+.content.hv{padding-left:0;padding-right:0;padding-top:0;gap:0;background:#fff}
+.hvs{flex:0 0 auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px;border-bottom:6px solid #ededed}
+.hvs:last-of-type{border-bottom:0}.hvs.hvf{padding:0}.hvs .sec,.hvs .sec.first{margin-top:0}
+.hv .lxc{border:0;border-radius:0;box-shadow:none}.hv .lxh{padding:18px 16px}
+.hv .grid2{gap:10px}.hv .stat.big{border:1.5px solid #e2e2e2;border-radius:16px;box-shadow:none;padding:14px 14px 15px 16px}
+/* 2 Jan: every order in its own box, thin light grey outline, no shadow (person's image) */
+.hv .retlist,.hv .hllist{gap:10px}
+.hv .retrow,.hv .hllist .lord{border:1.5px solid #e2e2e2;border-radius:12px;box-shadow:none;background:#fff;padding:14px 16px}
+.hv .attn{border:0;border-radius:0;box-shadow:none;margin:0 -16px -18px}
+/* 2 Jan: plain navigation arrow, no circle (person's image) */
+.hv .lxc .lxg{flex-basis:20px;width:20px;height:20px;border:0;border-radius:0;background:none}.hv .lxg svg{width:19px;height:19px}
+.hv .lxi{flex-basis:22px;width:22px;height:22px;border-radius:0;background:none}.hv .lxi svg{width:22px;height:22px}
+/* 2 Jan: Pending returns box = Today's appointment box */
+.sheet.jobsheet.jretsheet{height:auto;max-height:78%}.jrts{display:flex;gap:5px}.jrts .tag{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:3px 9px}
+
 /* 31 Dec: full-screen return approval */
 .apv{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;background:#fff;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px))}
 .apvc{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 8px}
@@ -2279,6 +2295,69 @@ button,[data-act]{-webkit-touch-callout:none}
 .tag.adp{background:var(--accent2);color:var(--primary);font-weight:700;gap:3px}.tag.adp svg{width:11px;height:11px;flex:none}
 .odcchips .tag.adp{align-self:center}
 
+
+/* 2 Jan: one grey grid on every screen, the same as Home: full-width white sections, 6px light grey strip between them,
+   and a thin grey outline (no shadow) on each box inside a section */
+:root{--strip:6px solid #ededed;--stroke:1.5px solid #e2e2e2}
+#app .content:not(.hv):not(.vip){padding:0 0 76px;gap:0;background:#fff}
+#app.ob .content:not(.vip){padding-bottom:28px}
+/* plain items between sections (timer, banner, buttons, text) keep side margins */
+#app .content:not(.hv):not(.vip)>*{flex:0 0 auto;margin:14px 16px 0!important}
+#app .content:not(.hv):not(.vip)>:is(.supend){margin:0!important;padding:0 0 24px}
+#app .content:not(.hv):not(.vip)>:has(+ :is(.card,.qcmini,.prhead,.tbox,.npall,.retcard,.vdone)):not(.card,.qcmini,.prhead,.tbox,.npall,.retcard,.vdone){margin-bottom:14px!important}
+/* sections */
+#app .content:not(.hv):not(.vip)>:is(.card,.qcmini,.prhead,.tbox,.npall,.retcard,.vdone){margin:0!important;border:0;border-top:var(--strip);border-radius:0!important;box-shadow:none;background:#fff}
+#app .content:not(.hv):not(.vip)>:is(.card,.qcmini,.prhead,.tbox,.npall,.retcard,.vdone):first-child{border-top:0}
+#app .content:not(.hv):not(.vip)>.card:not(.trcard,.menu,.custrow,.fbc){padding:16px}
+#app .content>.custrow{padding:12px 16px!important}
+#app .content>.qcmini>div{padding:12px 16px}
+#app .content>.npall{padding:14px 16px!important}
+#app .content>.npall[aria-checked="true"]{background:var(--accent2)!important}
+#app .content>.retcard{padding:16px!important}#app .content>.vdone{padding:14px 16px}
+#app .content>.prhead{padding:16px 16px 0}#app .content>.prhead+.tbox{border-top:0!important}
+#app .content>.tbox{padding:16px}
+#app .content>.card.dashed{border-style:solid}
+/* groups inside a section get the same strip */
+#app .content .tbox .tbh{margin:0 0 12px}
+#app .content .tbox.tone .tbh2{margin:16px -16px 12px;padding:16px 16px 0;border-top:var(--strip)}
+#app .content .qcone .qcsec+.qcsec{margin:16px -16px 0;padding:16px 16px 0;border-top:var(--strip)}
+#app .content .qcone .tbh{margin:0 0 12px}
+/* boxes inside a section */
+#app .content .tbox .pcard,#app .content .tbox .card.tcard{background:#fff;border:var(--stroke);border-radius:14px;box-shadow:none;margin:0 0 10px}
+#app .content .tbox .pcard:last-child,#app .content .tbox .card.tcard:last-child{margin-bottom:0}
+#app .content .tcard .shlist.single{border:0;padding:0}#app .content .tcard .shlist.single .shrow{padding:0}
+#app .content .qccard .prow.pkrow,#app .content .prow.pkfmt{border:var(--stroke);border-radius:14px;padding:12px;margin:0 0 10px}
+#app .content .qccard .qcsec .prow.pkrow:last-child{margin-bottom:0;border-bottom:var(--stroke)}
+#app .content .qccard .prow.pkrow .pkrepb{right:12px}
+#app .content .retck .prow.pkrow.missing{border-color:#efc3bd}
+#app .content .ocard{background:#fff;border:var(--stroke);border-radius:14px;box-shadow:none;padding:12px 14px}
+/* boxes in popups and the learn screens */
+.jcard,.sheet .card,.lmain .card,.lnc .card,.ln .lord,.lmain .lord,.sheet .lord,.sheet .pcard{border:var(--stroke);box-shadow:none}
+#app .content:not(.hv):not(.vip)>:not(.card,.qcmini,.prhead,.tbox,.npall,.retcard,.vdone,.supend){max-width:calc(100% - 32px)}
+#app .content>.lede+.card{border-top:0!important;padding-top:0!important}
+#app .content:not(.hv):not(.vip)>.demo{margin:0!important}
+#app .content .card>.prow.pkfmt:last-child{margin-bottom:0}
+#app .content>.menu{padding:4px 16px!important}#app .content>.menu button{padding:15px 0}
+#app .content:not(.hv):not(.vip)>.selfie.selfie{margin-left:auto!important;margin-right:auto!important}
+#app .content .stat,#app .content .tip,#app .content>div>label,#app.ob .content .opt{border:var(--stroke);box-shadow:none}
+#app .content .card>.prow:not(.pkfmt){border:var(--stroke);border-radius:14px;padding:12px;margin:0 0 10px}#app .content .card>.prow:not(.pkfmt):last-child{margin-bottom:0}
+/* appointment details popup */
+.odckv{background:#fff;border:var(--stroke)}
+.odcsheet .odclist{gap:10px;margin-top:10px}.odcsheet .odci{border:var(--stroke)!important;border-radius:14px;padding:10px 12px}
+.odcsheet .odcih{margin:16px -18px 0;padding:16px 18px 0;border-top:var(--strip)}
+.odcsheet .odcih+.odcgh{margin-top:10px}.odcsheet .odclist~.odcgh{margin:16px -18px 0;padding:16px 18px 0;border-top:var(--strip)}
+#app.ob .content .choice{box-shadow:none}#app.ob .content .choice:not(.on){border:var(--stroke)}
+/* plain arrow on Appointment details / Hair details, no circle */
+.odcgo{background:none;width:auto;height:auto;border-radius:0}.odcgo svg{width:18px;height:18px}
+/* Appointment details popup: title and cross stay on top while the list scrolls */
+.odcsheet{padding-top:0}.odcsheet>.grab{display:none}
+.odctop{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;margin:0 -18px;padding:18px 18px 10px;flex:0 0 auto}.odctop .odch{margin:0}.odctop .xbtn{flex:0 0 40px}.odctop+.odckv{margin-top:2px}
+/* Buying / Not Buying with the pour choice below: same columns, a gap between the rows, no clipped corners */
+#app .content .tcard .shlist.single{overflow:visible;border-radius:0;background:none}
+#app .content .tcard .shlist.single .shbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;flex:1 1 auto}
+#app .content .tcard .shlist.single .shb{width:100%;min-width:0}
+#app .content .tcard .shlist.single .pourrow{padding:0;margin-top:8px;gap:8px}
+#app .content .tcard .shlist.single .pob{width:100%;height:42px;margin:0;border-radius:10px}
 </style>
 
 </head>
@@ -3100,12 +3179,12 @@ function seed() {
     notifs.push({ kind: 'pay', text: `Payment received · ${rs(sub - Math.round(sub * 0.10))} from ${t.customer.name}`, id: t.id, at: t.p.pay.at, read: true }); });
   Object.values(tasks).filter(t => t.p && t.p.retCheck && t.p.retCheck.status === 'approved').forEach(t => notifs.push({ kind: 'ret', text: `Return approved by ${WH.staff}`, id: t.id, at: t.p.retCheck.at, read: true }));
   notifs.sort((a, b) => b.at - a.at); notifs.slice(0, 2).forEach(n => { n.read = false; });
-  return { v: 24, notifs: notifs.slice(0, 14), onboarded: true, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
+  return { v: 25, notifs: notifs.slice(0, 14), onboarded: true, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
 }
 
 /* ---------- State ---------- */
 const noCash = s => { if (s) Object.values(s.tasks || {}).forEach(t => { if (t && t.p && t.p.link && t.p.link.status === 'cash') t.p.link = null; }); return s; };
-function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 24 && s.realDay === new Date(REAL_NOW()).toDateString() ? noCash(s) : null; } catch (e) { return null; } }
+function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 25 && s.realDay === new Date(REAL_NOW()).toDateString() ? noCash(s) : null; } catch (e) { return null; } }
 function save() { if (BOARD) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load() || seed(); CLOCK_OFF = S.clockOff || 0;
 if (S.tasks && !S.tasks['WG-1047']) { S.tasks['WG-1047'] = repeatOrder(); S.order.push('WG-1047'); }
@@ -3605,19 +3684,19 @@ function homeView() {
 
   return `
   <header class="hometop"><div class="grow"><div class="hello">Hi, ${PARTNER.name.split(' ')[0]}</div><div class="hloc" aria-label="Your current location: ${esc(CUR_LOC)}">${ic('pin', 's')}<span>${esc(CUR_LOC)}</span></div></div>${sosBtn(false, 'home')}</header>
-  <main class="content">
-    <div class="lxc">${[['Dark store', WH.mapQ, LC_SHOP, 'the dark store'], ['Lounge', LOUNGE.mapQ, LC_CUBE, 'the lounge']].map(([n, q, svg, a]) => `<a class="lxh" href="${mapLink(q)}" target="_blank" rel="noopener" aria-label="Navigate to ${a}"><span class="lxi">${svg}</span><span class="lxn">${esc(n)}</span><span class="lxg">${ic('nav', 's')}</span></a>`).join('')}</div>
-    ${timerCard}
-    <div class="grid2">
+  <main class="content hv">
+    <section class="hvs hvf"><div class="lxc">${[['Dark store', WH.mapQ, LC_SHOP, 'the dark store'], ['Lounge', LOUNGE.mapQ, LC_CUBE, 'the lounge']].map(([n, q, svg, a]) => `<a class="lxh" href="${mapLink(q)}" target="_blank" rel="noopener" aria-label="Navigate to ${a}"><span class="lxi">${svg}</span><span class="lxn">${esc(n)}</span><span class="lxg">${ic('nav', 's')}</span></a>`).join('')}</div></section>
+    <section class="hvs">${timerCard}</section>
+    <section class="hvs"><div class="grid2">
       <button class="stat tap big" data-act="jobList" style="text-align:left"><div class="row sb"><div class="v">${jobsToday().length}</div>${ic('chev', 's')}</div><div class="k">Today's appointment</div></button>
       <button class="stat tap big" data-act="retList" style="text-align:left"><div class="row sb"><div class="v">${rets.length}</div>${ic('chev', 's')}</div><div class="k">Pending returns</div></button>
-    </div>
-    ${attentionHtml(attentionRows())}
+    </div></section>
+    <section class="hvs">${attentionHtml(attentionRows())}</section>
 
-    <div class="sec"><h2>Pending returns &amp; approvals${rets.length ? ` <span class="hcnt">(${rets.length} pending)</span>` : ''}</h2></div>
-    ${rets.length ? `<div class="retlist">${rets.map(retRowHtml).join('')}</div>` : `<div class="empty sm">${ic('box')}Nothing pending</div>`}
+    <section class="hvs"><div class="sec"><h2>Pending returns &amp; approvals${rets.length ? ` <span class="hcnt">(${rets.length} pending)</span>` : ''}</h2></div>
+    ${rets.length ? `<div class="retlist">${rets.map(retRowHtml).join('')}</div>` : `<div class="empty sm">${ic('box')}Nothing pending</div>`}</section>
 
-    ${homeLearnHtml()}
+    <section class="hvs">${homeLearnHtml()}</section>
 
 
   </main>`;
@@ -4073,7 +4152,7 @@ function orderDetailsSheet(m) {
   const size = s => ((s.variant || '').match(/\d+(\.\d+)?\s?(ml|g|gm)\b/i) || [''])[0];
   
   return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet odcsheet"><div class="grab"></div>
-    <div class="odch">Appointment details</div>
+    <div class="odctop"><div class="odch grow">Appointment details</div><button class="xbtn" data-act="modalClose" aria-label="Close">${ic('x', 'l')}</button></div>
     <div class="odckv">
       <div class="kv"><span>Appointment ID</span><b>${t.id}</b></div>
       <div class="kv"><span>Customer</span><b>${esc(t.customer.name)}</b></div>
@@ -5384,10 +5463,18 @@ function modalView() {
   if (m.type === 'learn') return learnV2(m);
   if (m.type === 'past') return pastSheet(T().history.find(h => h.id === m.id));
   if (m.type === 'retList') { const R = all().filter(t => RET_STATES.includes(t.status)).sort((a, b) => (a.completedAt || 0) - (b.completedAt || 0));
-    return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet"><div class="grab"></div>
-      <div class="row sb"><div class="b" style="font-size:17px">Pending returns &amp; approvals</div><span class="tag ${R.length ? 'warn' : ''}">${R.length}</span></div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${R.length ? R.map(retCardHtml).join('') : `<div class="empty">${ic('box')}Nothing pending</div>`}</div>
-      <div class="btns"><button class="btn ghost" data-act="modalClose">Close</button></div>
+    /* 2 Jan: same box as Today's appointment: title + X, white cards with a small arrow, no maroon buttons */
+    const row = t => `<button class="jcard jret" data-act="open" data-id="${t.id}" aria-label="${RET_BTN[t.status][1]} · ${esc(t.customer.name)}">
+      <span class="jrts">${isCancelled(t) ? '<span class="tag bad">Cancelled</span>' : ''}${retTag(t)}</span>
+      <span class="jrow"><span class="grow"><span class="jtime">${fmtT(t.apptAt)} – ${fmtT(t.apptEnd)}</span><span class="jname">${esc(t.customer.name)}</span></span>
+        <span class="jgo">${ic('arrow', 's')}</span></span>
+      <span class="jmeta">${ic('pin', 's')}${esc(t.address.area.split(',')[0])}<span class="sep"></span>${RET_BTN[t.status][1]}</span>
+    </button>`;
+    return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet jobsheet jretsheet">
+    <div class="jobhead"><div class="grow"><div class="b" style="font-size:17px">${R.length} pending return${R.length === 1 ? '' : 's'}</div>
+      <div class="xs muted">Returns &amp; approvals</div></div>
+      <button class="xbtn" data-act="modalClose" aria-label="Close">${ic('x', 'l')}</button></div>
+    <div class="joblist">${R.length ? R.map(row).join('') : `<div class="empty">${ic('box')}Nothing pending</div>`}</div>
     </div></div>`; }
   if (m.type === 'notifs') { const L = S.notifs || [], IK = { ack: ['bell', 'pend'], late: ['alert', 'pend'], cancel: ['x', 'ok'], reject: ['alert', 'bad'], pay: ['cash', 'good'], ret: ['check', 'good'], missing: ['alert', 'bad'], instant: ['bell', 'bad'] };
     return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet"><div class="grab"></div>
@@ -6920,8 +7007,8 @@ if (BOARD) {
       ['5 · Shades marked one by one', J('trial', ['act', 'shade', { sku: 'M1s1', k: 0, v: 'buy' }], ['scroll', '#tr-M1s2', 'start']), 'Buying · Not Buying on each shade card · every card must be marked'],
       ['5 · Not Buying any shade', J('trial', ['act', 'shade', { sku: 'M1s1', k: 0, v: 'nobuy' }], ['act', 'shade', { sku: 'M1s2', k: 0, v: 'nobuy' }], ['scroll', '#tr-M1s2', 'start']), 'All shade cards marked Not Buying · none of them is billed'],
       ['5 · Added for you · To buy', J('trial', ['scroll', '.tbuy', 'start']), 'Box 1: To try & buy, then Added for you · Box 2 (light burgundy): To buy · every product needs a choice before the slider unlocks'],
-      ['5 · Buying · with or without pour', J('trial', ['act', 'shade', { sku: 'S1', k: 0, v: 'buyq' }], ['scroll', '#tr-S1', 'start']), 'Skin care, hair care, fragrance and body care: tapping Buying opens a second choice, With pour / Without pour · it must be picked before she can go on · makeup keeps only Buying / Not Buying'],
-      ['5 · Buying · with pour picked', J('trial', ['act', 'shade', { sku: 'S1', k: 0, v: 'buyq' }], ['act', 'pour', { sku: 'S1', k: 0, v: 'decant' }], ['scroll', '#tr-S1', 'start']), 'With pour: she gets the full product plus a pour, listed on the Final basket and Handover'],
+      ['5 · Buying · with or without pour', J('trial', ['act', 'shade', { sku: 'F1', k: 0, v: 'buyq' }], ['scroll', '#tr-F1', 'start']), 'Skin care, hair care, fragrance and body care: tapping Buying opens a second choice, With pour / Without pour · it must be picked before she can go on · makeup keeps only Buying / Not Buying'],
+      ['5 · Buying · with pour picked', J('trial', ['act', 'shade', { sku: 'F1', k: 0, v: 'buyq' }], ['act', 'pour', { sku: 'F1', k: 0, v: 'decant' }], ['scroll', '#tr-F1', 'start']), 'With pour: she gets the full product plus a pour, listed on the Final basket and Handover'],
       ['5 · Added for you · Freebie (no buttons)', J('trial', ['act', 'addKind', { v: 'free' }], ['scroll', '#tr-S1', 'start']), 'Freebie: no Buying / Not Buying buttons and no price (shows Free) · it always goes to the customer at no charge · no tags on the Beauty trial'],
       ['6a · Final basket · freebie', J('basket', ['act', 'addKind', { v: 'free' }]), 'The freebie is listed with a Freebie pill at ₹0 · not counted in Total amount'],
       ['Session feedback · 5 stars (optional)', J('feedback', ['act', 'rate', { v: 5 }], ['scroll', 'end']), 'Both What went best and What went wrong show for any rating · optional'],
